@@ -5,265 +5,112 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EKOS</title>
   <style>
-    body {
-      margin: 0;
-      padding: 25px;
-      min-height: 100vh;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #ffffff, #2b2b2b);
-      color: #111111;
-    }
-
-    header {
-      margin-bottom: 40px;
-    }
-
-    .logo {
-      font-size: 2rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      margin: 0;
-      color: #000000;
-    }
-
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .site-group {
-      margin-bottom: 15px;
-    }
-
-    .site-btn {
-      width: 100%;
-      background-color: #000000;
-      color: #ffffff;
-      border: none;
-      padding: 16px 24px;
-      border-radius: 10px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .site-btn:hover {
-      background-color: #222222;
-    }
-
-    .site-btn.active {
-      border-radius: 10px 10px 0 0;
-    }
-
-    .arrow {
-      transition: transform 0.2s ease;
-    }
-
-    .site-btn.active .arrow {
-      transform: rotate(180deg);
-    }
-
-    .links-box {
-      display: none;
-      background-color: #ffffff;
-      color: #111111;
-      padding: 15px 20px;
-      border-radius: 0 0 10px 10px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    }
-
-    .links-box.open {
-      display: block;
-    }
-
-    .link-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid #eeeeee;
-      gap: 10px;
-    }
-
-    .link-row:last-child {
-      border-bottom: none;
-    }
-
-    .link-row a {
-      color: #0056b3;
-      text-decoration: none;
-      font-weight: 600;
-      word-break: break-all;
-    }
-
-    .link-row a:hover {
-      text-decoration: underline;
-    }
-
-    .copy-btn {
-      background-color: #ffd60a;
-      color: #111111;
-      border: 1px solid #cca800;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .copy-btn:hover {
-      background-color: #ffea54;
-    }
+    body{margin:0;padding:25px;min-height:100vh;box-sizing:border-box;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#fff,#2b2b2b);color:#111}
+    #lock{max-width:400px;margin:80px auto;background:#260701;color:#fff;padding:30px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center}
+    #lock h2{margin:0 0 10px;font-size:1.8rem;letter-spacing:2px;font-weight:900}
+    #lock p{margin:0 0 20px;font-size:.95rem;color:#ddd}
+    #pw{width:100%;padding:12px;box-sizing:border-box;border-radius:8px;border:1px solid #555;font-size:1rem;margin-bottom:12px}
+    #ubtn{width:100%;background:#ffd60a;color:#111;border:1px solid #cca800;padding:12px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer}
+    #ubtn:disabled,#pw:disabled{opacity:.6;cursor:not-allowed}
+    #err{color:#ff6b6b;font-size:.9rem;font-weight:600;margin-top:12px;display:none}
+    #app{display:none}
+    .logo{font-size:2rem;font-weight:900;letter-spacing:2px;margin:0 0 40px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+    .wrap{max-width:600px;margin:0 auto}
+    .grp{margin-bottom:15px}
+    .sbtn{width:100%;background:#260701;color:#fff;border:none;padding:16px 24px;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+    .sbtn:hover{background:#3d0c02}
+    .sbtn.on{border-radius:10px 10px 0 0}
+    .sbtn.on .arr{transform:rotate(180deg)}
+    .arr{transition:transform .2s}
+    .box{display:none;background:#fff;padding:15px 20px;border-radius:0 0 10px 10px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+    .box.on{display:block}
+    .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;gap:10px}
+    .row:last-child{border-bottom:none}
+    .row a{color:#0056b3;text-decoration:none;font-weight:600;word-break:break-all}
+    .row a:hover{text-decoration:underline}
+    .cbtn{background:#ffd60a;color:#111;border:1px solid #cca800;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .cbtn:hover{background:#ffea54}
   </style>
 </head>
 <body>
 
-<header>
+<div id="lock">
+  <h2>EKOS</h2><p>Enter password to access</p>
+  <form onsubmit="auth(event)">
+    <input type="password" id="pw" placeholder="Password" required autofocus>
+    <button type="submit" id="ubtn">Enter</button>
+  </form>
+  <div id="err"></div>
+</div>
+
+<div id="app">
   <h1 class="logo">EKOS</h1>
-</header>
-
-<main class="container">
-  <!-- CoursAtlas -->
-  <div class="site-group">
-    <button type="button" class="site-btn" aria-expanded="false" onclick="toggleLinks(this)">
-      <span>CoursAtlas</span>
-      <span class="arrow">▼</span>
-    </button>
-    <div class="links-box">
-      <div class="link-row">
-        <a href="https://strattera.cyou" target="_blank" rel="noopener noreferrer">https://strattera.cyou</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://strattera.cyou', this)">Copy</button>
-      </div>
-      <div class="link-row">
-        <a href="https://apweb.quest" target="_blank" rel="noopener noreferrer">https://apweb.quest</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://apweb.quest', this)">Copy</button>
-      </div>
-      <div class="link-row">
-        <a href="https://azithromycinc.quest" target="_blank" rel="noopener noreferrer">https://azithromycinc.quest</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://azithromycinc.quest', this)">Copy</button>
-      </div>
-      <div class="link-row">
-        <a href="https://strattera.cyou" target="_blank" rel="noopener noreferrer">https://strattera.cyou</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://strattera.cyou', this)">Copy</button>
-      </div>
-      <div class="link-row">
-        <a href="https://plastikovie-okna.lol" target="_blank" rel="noopener noreferrer">https://plastikovie-okna.lol</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://plastikovie-okna.lol', this)">Copy</button>
-      </div>
-      <div class="link-row">
-        <a href="https://plastikovie-okna.lol" target="_blank" rel="noopener noreferrer">https://plastikovie-okna.lol</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://plastikovie-okna.lol', this)">Copy</button>
-      </div>
-      <div class="link-row">
-        <a href="https://mjcsupply.com" target="_blank" rel="noopener noreferrer">https://mjcsupply.com</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://mjcsupply.com', this)">Copy</button>
-      </div>
-      <div class="link-row">
-        <a href="https://craterlake.world" target="_blank" rel="noopener noreferrer">https://craterlake.world</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://craterlake.world', this)">Copy</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TungTung -->
-  <div class="site-group">
-    <button type="button" class="site-btn" aria-expanded="false" onclick="toggleLinks(this)">
-      <span>TungTung</span>
-      <span class="arrow">▼</span>
-    </button>
-    <div class="links-box">
-      <div class="link-row">
-        <a href="https://amazonaws.com" target="_blank" rel="noopener noreferrer">https://amazonaws.com</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://amazonaws.com', this)">Copy</button>
-      </div>
-      <div class="link-row">
-        <a href="https://cloudfront.net" target="_blank" rel="noopener noreferrer">https://cloudfront.net</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://cloudfront.net', this)">Copy</button>
-      </div>
-      <div class="link-row">
-        <a href="https://molnarjozsias.ro" target="_blank" rel="noopener noreferrer">https://molnarjozsias.ro</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://molnarjozsias.ro', this)">Copy</button>
-      </div>
-      <div class="link-row">
-        <a href="https://molnarjozsias.ro" target="_blank" rel="noopener noreferrer">https://molnarjozsias.ro</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://molnarjozsias.ro', this)">Copy</button>
-      </div>
-      <div class="link-row">
-        <a href="https://saintpauljinju.com" target="_blank" rel="noopener noreferrer">https://saintpauljinju.com</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://saintpauljinju.com', this)">Copy</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Onyx -->
-  <div class="site-group">
-    <button type="button" class="site-btn" aria-expanded="false" onclick="toggleLinks(this)">
-      <span>Onyx</span>
-      <span class="arrow">▼</span>
-    </button>
-    <div class="links-box">
-      <div class="link-row">
-        <a href="https://onyx.urrutia.us/g/" target="_blank" rel="noopener noreferrer">https://onyx.urrutia.us/g/</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://onyx.urrutia.us/g/', this)">Copy</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Glim -->
-  <div class="site-group">
-    <button type="button" class="site-btn" aria-expanded="false" onclick="toggleLinks(this)">
-      <span>Glim</span>
-      <span class="arrow">▼</span>
-    </button>
-    <div class="links-box">
-      <div class="link-row">
-        <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://example.com', this)">Copy</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Placeholder 1 -->
-  <div class="site-group">
-    <button type="button" class="site-btn" aria-expanded="false" onclick="toggleLinks(this)">
-      <span>__</span>
-      <span class="arrow">▼</span>
-    </button>
-    <div class="links-box">
-      <div class="link-row">
-        <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://example.com', this)">Copy</button>
-      </div>
-    </div>
-  </div>
-</main>
+  <div class="wrap" id="list"></div>
+</div>
 
 <script>
-  function toggleLinks(button) {
-    const isOpen = button.classList.toggle('active');
-    button.setAttribute('aria-expanded', isOpen);
-    const box = button.nextElementSibling;
-    box.classList.toggle('open');
-  }
+const SITES=[
+  ["CoursAtlas",["https://strattera.cyou","https://apweb.quest","https://azithromycinc.quest","https://strattera.cyou","https://plastikovie-okna.lol","https://plastikovie-okna.lol","https://mjcsupply.com","https://craterlake.world"]],
+  ["TungTung",["https://amazonaws.com","https://cloudfront.net","https://molnarjozsias.ro","https://molnarjozsias.ro","https://saintpauljinju.com"]],
+  ["Onyx",["https://example.com"]],
+  ["Glim",["https://example.com"]],
+  ["__",["https://example.com"]],
+  ["__",["https://example.com"]]
+];
 
-  function copyLink(url, btn) {
-    navigator.clipboard.writeText(url).then(() => {
-      btn.textContent = 'Copied!';
-      setTimeout(() => {
-        btn.textContent = 'Copy';
-      }, 1500);
-    }).catch(err => {
-      console.error('Failed to copy: ', err);
-    });
-  }
+const list=document.getElementById("list");
+SITES.forEach(([name,urls])=>{
+  const d=document.createElement("div");d.className="grp";
+  d.innerHTML=`<button type="button" class="sbtn"><span>${name}</span><span class="arr">▼</span></button><div class="box">${urls.map(u=>`<div class="row"><a href="${u}" target="_blank" rel="noopener">${u}</a><button type="button" class="cbtn">Copy</button></div>`).join("")}</div>`;
+  d.querySelector(".sbtn").onclick=function(){this.classList.toggle("on");this.nextElementSibling.classList.toggle("on")};
+  d.querySelectorAll(".cbtn").forEach((b,i)=>b.onclick=()=>cp(urls[i],b));
+  list.appendChild(d);
+});
+
+const pw=document.getElementById("pw"),ub=document.getElementById("ubtn"),er=document.getElementById("err");
+let tm;
+
+function openApp(){
+  localStorage.removeItem("ek_a");localStorage.removeItem("ek_l");
+  document.getElementById("lock").style.display="none";
+  document.getElementById("app").style.display="block";
+  sessionStorage.setItem("ek_ok","1");
+}
+
+function wait(until){
+  pw.disabled=ub.disabled=true;er.style.display="block";
+  const tick=()=>{
+    const r=until-Date.now();
+    if(r<=0){clearInterval(tm);localStorage.removeItem("ek_a");localStorage.removeItem("ek_l");pw.disabled=ub.disabled=false;er.style.display="none";return}
+    er.textContent=`Too many attempts. Try again in ${Math.floor(r/60000)}m ${String(Math.floor(r%60000/1000)).padStart(2,"0")}s.`;
+  };
+  tick();tm=setInterval(tick,1000);
+}
+
+function locked(){
+  const u=+localStorage.getItem("ek_l");
+  if(u&&Date.now()<u){wait(u);return true}
+  if(u){localStorage.removeItem("ek_a");localStorage.removeItem("ek_l")}
+  return false;
+}
+
+function auth(e){
+  e.preventDefault();if(locked())return;
+  if(pw.value==="Markleooo")return openApp();
+  const a=(+localStorage.getItem("ek_a")||0)+1;
+  localStorage.setItem("ek_a",a);pw.value="";
+  if(a>=3){const u=Date.now()+3600000;localStorage.setItem("ek_l",u);wait(u)}
+  else{er.style.display="block";er.textContent=`Incorrect password. ${3-a} attempt${3-a===1?"":"s"} remaining.`}
+}
+
+if(sessionStorage.getItem("ek_ok")==="1")openApp();else locked();
+
+function cp(u,b){
+  const ok=()=>{b.textContent="Copied!";setTimeout(()=>b.textContent="Copy",1500)};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(ok);
+  else{const t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();ok()}
+}
 </script>
-
 </body>
 </html>
+
