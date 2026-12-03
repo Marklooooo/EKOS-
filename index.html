@@ -50,8 +50,8 @@
 
 <script>
 const SITES=[
-  ["CoursAtlas",["https://strattera.cyou","https://apweb.quest","https://azithromycinc.quest","https://strattera.cyou","https://plastikovie-okna.lol","https://plastikovie-okna.lol","https://mjcsupply.com","https://craterlake.world"]],
-  ["TungTung",["https://amazonaws.com","https://cloudfront.net","https://molnarjozsias.ro","https://molnarjozsias.ro","https://saintpauljinju.com"]],
+  ["CoursAtlas",["https://strattera.cyou","https://apweb.quest","https://azithromycinc.quest","https://plastikovie-okna.lol","https://mjcsupply.com","https://craterlake.world"]],
+  ["TungTung",["https://amazonaws.com","https://cloudfront.net","https://molnarjozsias.ro","https://saintpauljinju.com"]],
   ["Onyx",["https://example.com"]],
   ["Glim",["https://example.com"]],
   ["__",["https://example.com"]],
@@ -96,7 +96,7 @@ function locked(){
 
 function auth(e){
   e.preventDefault();if(locked())return;
-  if(pw.value==="Markleooo")return openApp();
+  if(pw.value.trim()==="Markleooo")return openApp();
   const a=(+localStorage.getItem("ek_a")||0)+1;
   localStorage.setItem("ek_a",a);pw.value="";
   if(a>=3){const u=Date.now()+3600000;localStorage.setItem("ek_l",u);wait(u)}
@@ -113,4 +113,3 @@ function cp(u,b){
 </script>
 </body>
 </html>
-
