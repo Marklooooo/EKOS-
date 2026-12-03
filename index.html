@@ -24,7 +24,8 @@
       font-weight: 900;
       letter-spacing: 2px;
       margin: 0;
-      color: #d95300;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
     }
 
     .container {
@@ -49,10 +50,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: relative;
+      z-index: 1;
     }
 
     .site-btn:hover {
       background-color: #3d0c02;
+    }
+
+    .site-btn.active {
+      border-radius: 10px 10px 0 0;
     }
 
     .arrow {
@@ -69,7 +76,6 @@
       color: #111111;
       padding: 15px 20px;
       border-radius: 0 0 10px 10px;
-      margin-top: -5px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     }
 
@@ -102,9 +108,9 @@
     }
 
     .copy-btn {
-      background-color: #8b0000;
-      color: #ffffff;
-      border: 1px solid #5a0000;
+      background-color: #ffd60a;
+      color: #111111;
+      border: 1px solid #cca800;
       padding: 6px 12px;
       border-radius: 6px;
       font-size: 0.85rem;
@@ -114,7 +120,7 @@
     }
 
     .copy-btn:hover {
-      background-color: #a80000;
+      background-color: #ffea54;
     }
   </style>
 </head>
@@ -127,49 +133,49 @@
 <main class="container">
   <!-- CoursAtlas -->
   <div class="site-group">
-    <button type="button" class="site-btn" onclick="toggleLinks(this)">
+    <button type="button" class="site-btn" aria-expanded="false" onclick="toggleLinks(this)">
       <span>CoursAtlas</span>
       <span class="arrow">▼</span>
     </button>
     <div class="links-box">
       <div class="link-row">
-        <a href="https://www.strattera.cyou/" target="_blank" rel="noopener noreferrer">https://www.strattera.cyou/</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://www.strattera.cyou/', this)">Copy</button>
+        <a href="https://strattera.cyou" target="_blank" rel="noopener noreferrer">https://strattera.cyou</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://strattera.cyou', this)">Copy</button>
       </div>
       <div class="link-row">
         <a href="https://apweb.quest" target="_blank" rel="noopener noreferrer">https://apweb.quest</a>
         <button type="button" class="copy-btn" onclick="copyLink('https://apweb.quest', this)">Copy</button>
       </div>
       <div class="link-row">
-        <a href="https://azithromycinc.quest/" target="_blank" rel="noopener noreferrer">https://azithromycinc.quest/</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://azithromycinc.quest/', this)">Copy</button>
+        <a href="https://azithromycinc.quest" target="_blank" rel="noopener noreferrer">https://azithromycinc.quest</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://azithromycinc.quest', this)">Copy</button>
       </div>
       <div class="link-row">
-        <a href="https://strattera.cyou/#google_vignette" target="_blank" rel="noopener noreferrer">https://strattera.cyou/#google_vignette</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://strattera.cyou/#google_vignette', this)">Copy</button>
+        <a href="https://strattera.cyou" target="_blank" rel="noopener noreferrer">https://strattera.cyou</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://strattera.cyou', this)">Copy</button>
       </div>
       <div class="link-row">
-        <a href="https://plastikovie-okna.lol/#google_vignette" target="_blank" rel="noopener noreferrer">https://plastikovie-okna.lol/#google_vignette</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://plastikovie-okna.lol/#google_vignette', this)">Copy</button>
+        <a href="https://plastikovie-okna.lol" target="_blank" rel="noopener noreferrer">https://plastikovie-okna.lol</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://plastikovie-okna.lol', this)">Copy</button>
       </div>
       <div class="link-row">
-        <a href="https://www.plastikovie-okna.lol/#google_vignette" target="_blank" rel="noopener noreferrer">https://www.plastikovie-okna.lol/#google_vignette</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://www.plastikovie-okna.lol/#google_vignette', this)">Copy</button>
+        <a href="https://plastikovie-okna.lol" target="_blank" rel="noopener noreferrer">https://plastikovie-okna.lol</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://plastikovie-okna.lol', this)">Copy</button>
       </div>
       <div class="link-row">
-        <a href="https://mjcsupply.com/#google_vignette" target="_blank" rel="noopener noreferrer">https://mjcsupply.com/#google_vignette</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://mjcsupply.com/#google_vignette', this)">Copy</button>
+        <a href="https://mjcsupply.com" target="_blank" rel="noopener noreferrer">https://mjcsupply.com</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://mjcsupply.com', this)">Copy</button>
       </div>
       <div class="link-row">
-        <a href="https://craterlake.world/#goog_rewarded" target="_blank" rel="noopener noreferrer">https://craterlake.world/#goog_rewarded</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://craterlake.world/#goog_rewarded', this)">Copy</button>
+        <a href="https://craterlake.world" target="_blank" rel="noopener noreferrer">https://craterlake.world</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://craterlake.world', this)">Copy</button>
       </div>
     </div>
   </div>
 
   <!-- TungTung -->
   <div class="site-group">
-    <button type="button" class="site-btn" onclick="toggleLinks(this)">
+    <button type="button" class="site-btn" aria-expanded="false" onclick="toggleLinks(this)">
       <span>TungTung</span>
       <span class="arrow">▼</span>
     </button>
@@ -183,20 +189,72 @@
         <button type="button" class="copy-btn" onclick="copyLink('https://cloudfront.net', this)">Copy</button>
       </div>
       <div class="link-row">
-        <a href="https://amazonaws.com" target="_blank" rel="noopener noreferrer">https://amazonaws.com</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://amazonaws.com', this)">Copy</button>
+        <a href="https://molnarjozsias.ro" target="_blank" rel="noopener noreferrer">https://molnarjozsias.ro</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://molnarjozsias.ro', this)">Copy</button>
       </div>
       <div class="link-row">
-        <a href="https://tt.molnarjozsias.ro/" target="_blank" rel="noopener noreferrer">https://tt.molnarjozsias.ro/</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://tt.molnarjozsias.ro/', this)">Copy</button>
+        <a href="https://molnarjozsias.ro" target="_blank" rel="noopener noreferrer">https://molnarjozsias.ro</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://molnarjozsias.ro', this)">Copy</button>
       </div>
       <div class="link-row">
-        <a href="https://ttt.molnarjozsias.ro/" target="_blank" rel="noopener noreferrer">https://ttt.molnarjozsias.ro/</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://ttt.molnarjozsias.ro/', this)">Copy</button>
+        <a href="https://saintpauljinju.com" target="_blank" rel="noopener noreferrer">https://saintpauljinju.com</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://saintpauljinju.com', this)">Copy</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Onyx -->
+  <div class="site-group">
+    <button type="button" class="site-btn" aria-expanded="false" onclick="toggleLinks(this)">
+      <span>Onyx</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="links-box">
       <div class="link-row">
-        <a href="https://tk.saintpauljinju.com/" target="_blank" rel="noopener noreferrer">https://tk.saintpauljinju.com/</a>
-        <button type="button" class="copy-btn" onclick="copyLink('https://tk.saintpauljinju.com/', this)">Copy</button>
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://example.com', this)">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glim -->
+  <div class="site-group">
+    <button type="button" class="site-btn" aria-expanded="false" onclick="toggleLinks(this)">
+      <span>Glim</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="links-box">
+      <div class="link-row">
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://example.com', this)">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Placeholder 1 -->
+  <div class="site-group">
+    <button type="button" class="site-btn" aria-expanded="false" onclick="toggleLinks(this)">
+      <span>__</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="links-box">
+      <div class="link-row">
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://example.com', this)">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Placeholder 2 -->
+  <div class="site-group">
+    <button type="button" class="site-btn" aria-expanded="false" onclick="toggleLinks(this)">
+      <span>__</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="links-box">
+      <div class="link-row">
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer">https://example.com</a>
+        <button type="button" class="copy-btn" onclick="copyLink('https://example.com', this)">Copy</button>
       </div>
     </div>
   </div>
@@ -204,20 +262,31 @@
 
 <script>
   function toggleLinks(button) {
-    button.classList.toggle('active');
+    const isOpen = button.classList.toggle('active');
+    button.setAttribute('aria-expanded', isOpen);
     const box = button.nextElementSibling;
     box.classList.toggle('open');
   }
 
+  function showCopied(btn) {
+    btn.textContent = 'Copied!';
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+    }, 1500);
+  }
+
   function copyLink(url, btn) {
-    navigator.clipboard.writeText(url).then(() => {
-      btn.textContent = 'Copied!';
-      setTimeout(() => {
-        btn.textContent = 'Copy';
-      }, 1500);
-    }).catch(err => {
-      console.error('Failed to copy: ', err);
-    });
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(() => showCopied(btn));
+    } else {
+      const temp = document.createElement('textarea');
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showCopied(btn);
+    }
   }
 </script>
 
