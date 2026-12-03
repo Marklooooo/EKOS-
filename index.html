@@ -3,109 +3,170 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily Educational Resources</title>
+  <title>ECOS</title>
   <style>
     body {
+      margin: 0;
+      padding: 25px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f4f6f9;
-      color: #333;
-      max-width: 700px;
-      margin: 40px auto;
-      padding: 20px;
-      line-height: 1.6;
+      background-color: #ffe600;
+      color: #111111;
     }
-    .card {
-      background: #ffffff;
-      padding: 30px;
+
+    header {
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .site-group {
+      margin-bottom: 15px;
+    }
+
+    .site-btn {
+      width: 100%;
+      background-color: #111111;
+      color: #ffffff;
+      border: none;
+      padding: 16px 24px;
       border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    h1 { margin-top: 0; color: #1a202c; }
-    .date { color: #718096; font-size: 0.9em; margin-bottom: 20px; }
-    .disclaimer {
-      background: #edf2f7;
-      padding: 15px;
-      border-left: 4px solid #3182ce;
-      font-size: 0.9em;
-      margin-bottom: 25px;
-      border-radius: 4px;
+
+    .site-btn:hover {
+      background-color: #333333;
     }
-    .link-list {
-      list-style: none;
-      padding: 0;
-      margin-bottom: 25px;
+
+    .links-box {
+      display: none;
+      background-color: #ffffff;
+      padding: 15px 20px;
+      border-radius: 0 0 10px 10px;
+      margin-top: -5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     }
-    .link-list li {
-      padding: 10px 0;
-      border-bottom: 1px solid #e2e8f0;
+
+    .links-box.open {
+      display: block;
     }
-    .link-list a {
-      color: #2b6cb0;
+
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #eeeeee;
+      gap: 10px;
+    }
+
+    .link-row:last-child {
+      border-bottom: none;
+    }
+
+    .link-row a {
+      color: #0056b3;
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
       word-break: break-all;
     }
-    .link-list a:hover { text-decoration: underline; }
-    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
-    button {
-      background-color: #3182ce;
-      color: white;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 1em;
-      font-weight: 600;
+
+    .link-row a:hover {
+      text-decoration: underline;
     }
-    button:hover { background-color: #2b6cb0; }
-    button.secondary { background-color: #4a5568; }
-    button.secondary:hover { background-color: #2d3748; }
+
+    .copy-btn {
+      background-color: #ffe600;
+      color: #111111;
+      border: 1px solid #111111;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background-color: #f0d800;
+    }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <h1>25 New Websites</h1>
-    <div class="date">Updated: December 2, 2026</div>
+  <header>
+    <h1 class="logo">ECOS</h1>
+  </header>
 
-    <p>Below is today's updated list of educational resources and learning materials. Share these resources with classmates for daily educational content.</p>
+  <main class="container">
 
-    <div class="disclaimer">
-      <strong>Educational Disclaimer:</strong> These resources are shared strictly for academic and learning purposes. Always follow your school's or organization's internet policies.
+    <!-- ================================================ -->
+    <!-- TO ADD A NEW SITE BUTTON: Copy a whole           -->
+    <!-- <div class="site-group"> ... </div> block below  -->
+    <!-- and paste it underneath.                         -->
+    <!-- ================================================ -->
+
+    <!-- BUTTON 1 -->
+    <div class="site-group">
+      <button class="site-btn" onclick="toggleLinks(this)">
+        <span>Khan Academy</span>
+        <span>▼</span>
+      </button>
+      <div class="links-box">
+        <div class="link-row">
+          <a href="https://khanacademy.org" target="_blank">https://khanacademy.org</a>
+          <button class="copy-btn" onclick="copyLink('https://khanacademy.org', this)">Copy</button>
+        </div>
+      </div>
     </div>
 
-    <h2>🎁 Today's Links</h2>
-    <ul class="link-list" id="resource-links">
-      <!-- Add or update your links below -->
-      <li><a href="https://khanacademy.org" target="_blank">https://khanacademy.org</a></li>
-      <li><a href="https://wikipedia.org" target="_blank">https://wikipedia.org</a></li>
-      <li><a href="https://wolframalpha.com" target="_blank">https://wolframalpha.com</a></li>
-    </ul>
-
-    <div class="btn-group">
-      <button onclick="copyAllLinks()">📋 Copy All Links</button>
-      <button class="secondary" onclick="openAllLinks()">📂 Open All Links</button>
+    <!-- BUTTON 2 (Example with multiple links inside) -->
+    <div class="site-group">
+      <button class="site-btn" onclick="toggleLinks(this)">
+        <span>Quizlet</span>
+        <span>▼</span>
+      </button>
+      <div class="links-box">
+        <div class="link-row">
+          <a href="https://quizlet.com" target="_blank">https://quizlet.com</a>
+          <button class="copy-btn" onclick="copyLink('https://quizlet.com', this)">Copy</button>
+        </div>
+        <div class="link-row">
+          <a href="https://quizlet.com" target="_blank">https://quizlet.com</a>
+          <button class="copy-btn" onclick="copyLink('https://quizlet.com', this)">Copy</button>
+        </div>
+      </div>
     </div>
-  </div>
+
+  </main>
 
   <script>
-    function getLinks() {
-      const anchors = document.querySelectorAll('#resource-links a');
-      return Array.from(anchors).map(a => a.href);
+    function toggleLinks(button) {
+      const box = button.nextElementSibling;
+      box.classList.toggle('open');
     }
 
-    function copyAllLinks() {
-      const links = getLinks().join('\n');
-      navigator.clipboard.writeText(links).then(() => {
-        alert('All links copied to clipboard!');
+    function copyLink(url, btn) {
+      navigator.clipboard.writeText(url).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+        }, 1500);
       });
-    }
-
-    function openAllLinks() {
-      const links = getLinks();
-      if (confirm(`This will open ${links.length} tabs. Make sure pop-ups are allowed for this site.`)) {
-        links.forEach(url => window.open(url, '_blank'));
-      }
     }
   </script>
 
