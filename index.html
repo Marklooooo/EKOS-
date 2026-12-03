@@ -14,8 +14,15 @@
     #ubtn:disabled,#pw:disabled{opacity:.6;cursor:not-allowed}
     #err{color:#ff6b6b;font-size:.9rem;font-weight:600;margin-top:12px;display:none}
     #app{display:none}
-    .logo{font-size:2rem;font-weight:900;letter-spacing:2px;margin:0 0 40px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+    .logo{font-size:2rem;font-weight:900;letter-spacing:2px;margin:0 0 25px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
     .wrap{max-width:600px;margin:0 auto}
+    
+    /* JV and etc tab buttons */
+    .tabs{display:flex;gap:12px;margin-bottom:25px}
+    .tbtn{flex:1;background:#260701;color:#fff;border:2px solid #260701;padding:14px;border-radius:10px;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all .2s}
+    .tbtn:hover{background:#3d0c02}
+    .tbtn.active{background:#ffd60a;color:#111;border-color:#cca800}
+
     .grp{margin-bottom:15px}
     .sbtn{width:100%;background:#260701;color:#fff;border:none;padding:16px 24px;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
     .sbtn:hover{background:#3d0c02}
@@ -28,6 +35,7 @@
     .row:last-child{border-bottom:none}
     .row a{color:#0056b3;text-decoration:none;font-weight:600;word-break:break-all}
     .row a:hover{text-decoration:underline}
+    .empty-msg{color:#666;font-style:italic;font-size:.95rem;padding:4px 0}
     .cbtn{background:#ffd60a;color:#111;border:1px solid #cca800;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
     .cbtn:hover{background:#ffea54}
   </style>
@@ -45,11 +53,18 @@
 
 <div id="app">
   <h1 class="logo">EKOS</h1>
-  <div class="wrap" id="list"></div>
+  <div class="wrap">
+    <div class="tabs">
+      <button type="button" class="tbtn active" id="btn-jv" onclick="switchTab('jv')">JV</button>
+      <button type="button" class="tbtn" id="btn-etc" onclick="switchTab('etc')">etc</button>
+    </div>
+    <div id="list"></div>
+  </div>
 </div>
 
 <script>
-const SITES=[
+// Sites that work on JV school
+const JV_SITES=[
   ["CoursAtlas",["https://strattera.cyou","https://apweb.quest","https://azithromycinc.quest","https://plastikovie-okna.lol","https://mjcsupply.com","https://craterlake.world"]],
   ["TungTung",["https://amazonaws.com","https://cloudfront.net","https://molnarjozsias.ro","https://saintpauljinju.com"]],
   ["Onyx",["https://example.com"]],
@@ -58,14 +73,41 @@ const SITES=[
   ["__",["https://example.com"]]
 ];
 
+// Categories for 'etc' (leave arrays empty [] to hide blocked sites, or add alternative links later)
+const ETC_SITES=[
+  ["CoursAtlas",[]],
+  ["TungTung",[]],
+  ["Onyx",[]],
+  ["Glim",[]],
+  ["__",[]],
+  ["__",[]]
+];
+
 const list=document.getElementById("list");
-SITES.forEach(([name,urls])=>{
-  const d=document.createElement("div");d.className="grp";
-  d.innerHTML=`<button type="button" class="sbtn"><span>${name}</span><span class="arr">▼</span></button><div class="box">${urls.map(u=>`<div class="row"><a href="${u}" target="_blank" rel="noopener">${u}</a><button type="button" class="cbtn">Copy</button></div>`).join("")}</div>`;
-  d.querySelector(".sbtn").onclick=function(){this.classList.toggle("on");this.nextElementSibling.classList.toggle("on")};
-  d.querySelectorAll(".cbtn").forEach((b,i)=>b.onclick=()=>cp(urls[i],b));
-  list.appendChild(d);
-});
+
+function renderList(data){
+  list.innerHTML="";
+  data.forEach(([name,urls])=>{
+    const d=document.createElement("div");d.className="grp";
+    const content = urls.length > 0
+      ? urls.map(u=>`<div class="row"><a href="${u}" target="_blank" rel="noopener">${u}</a><button type="button" class="cbtn">Copy</button></div>`).join("")
+      : `<div class="empty-msg">No active links available here yet.</div>`;
+
+    d.innerHTML=`<button type="button" class="sbtn"><span>${name}</span><span class="arr">▼</span></button><div class="box">${content}</div>`;
+    d.querySelector(".sbtn").onclick=function(){this.classList.toggle("on");this.nextElementSibling.classList.toggle("on")};
+    d.querySelectorAll(".cbtn").forEach((b,i)=>b.onclick=()=>cp(urls[i],b));
+    list.appendChild(d);
+  });
+}
+
+function switchTab(tab){
+  document.getElementById("btn-jv").classList.toggle("active", tab==="jv");
+  document.getElementById("btn-etc").classList.toggle("active", tab==="etc");
+  renderList(tab==="jv" ? JV_SITES : ETC_SITES);
+}
+
+// Load JV tab by default
+switchTab("jv");
 
 const pw=document.getElementById("pw"),ub=document.getElementById("ubtn"),er=document.getElementById("err");
 let tm;
