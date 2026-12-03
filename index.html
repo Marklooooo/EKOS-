@@ -52,6 +52,14 @@
       background-color: #333333;
     }
 
+    .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .site-btn.active .arrow {
+      transform: rotate(180deg);
+    }
+
     .links-box {
       display: none;
       background-color: #ffffff;
@@ -107,47 +115,48 @@
   </style>
 </head>
 <body>
+
 <header>
   <h1 class="logo">EKOS</h1>
 </header>
 
 <main class="container">
-  <!-- BUTTON 2 (Example with multiple links inside) -->
   <div class="site-group">
-    <button class="site-btn" onclick="toggleLinks(this)">
+    <button type="button" class="site-btn" onclick="toggleLinks(this)">
       <span>CoursAtlas</span>
-      <span>▼</span>
+      <span class="arrow">▼</span>
     </button>
     <div class="links-box">
       <div class="link-row">
         <a href="https://www.strattera.cyou/" target="_blank" rel="noopener noreferrer">https://www.strattera.cyou/</a>
-        <button class="copy-btn" onclick="copyLink('https://www.strattera.cyou/', this)">Copy</button>
+        <button type="button" class="copy-btn" onclick="copyLink('https://www.strattera.cyou/', this)">Copy</button>
       </div>
       <div class="link-row">
         <a href="https://apweb.quest/" target="_blank" rel="noopener noreferrer">https://apweb.quest/</a>
-        <button class="copy-btn" onclick="copyLink('https://apweb.quest/', this)">Copy</button>
+        <button type="button" class="copy-btn" onclick="copyLink('https://apweb.quest/', this)">Copy</button>
       </div>
     </div>
   </div>
 </main>
 
-  </main>
+<script>
+  function toggleLinks(button) {
+    button.classList.toggle('active');
+    const box = button.nextElementSibling;
+    box.classList.toggle('open');
+  }
 
-  <script>
-    function toggleLinks(button) {
-      const box = button.nextElementSibling;
-      box.classList.toggle('open');
-    }
-
-    function copyLink(url, btn) {
-      navigator.clipboard.writeText(url).then(() => {
-        btn.textContent = 'Copied!';
-        setTimeout(() => {
-          btn.textContent = 'Copy';
-        }, 1500);
-      });
-    }
-  </script>
+  function copyLink(url, btn) {
+    navigator.clipboard.writeText(url).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+      }, 1500);
+    }).catch(err => {
+      console.error('Failed to copy: ', err);
+    });
+  }
+</script>
 
 </body>
 </html>
