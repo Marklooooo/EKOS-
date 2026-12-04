@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EKOS</title>
@@ -70,17 +69,17 @@
 </head>
 <body>
 
-<div id="lock">
+<div id="lock" style="">
   <h2>EKOS</h2><p>Enter password to access</p>
   <form onsubmit="auth(event)">
-    <input type="password" id="pw" placeholder="Password" required autofocus>
+    <input type="password" id="pw" placeholder="Password" required="" autofocus="">
     <button type="submit" id="ubtn">Enter</button>
   </form>
-  <div id="err"></div>
+  <div id="err" style="display: block;">Incorrect password. 2 attempts remaining.</div>
 </div>
 
-<div id="app">
-  <div id="back-admin-bar">
+<div id="app" style="display: none;">
+  <div id="back-admin-bar" style="display: none;">
     <span>Previewing site changes</span>
     <button type="button" class="obtn" onclick="returnToAdmin()">Back to Admin</button>
   </div>
@@ -103,7 +102,7 @@
   </div>
 </div>
 
-<div id="admin">
+<div id="admin" style="display: none;">
   <div class="top-bar">
     <h1 class="logo">EKOS ADMIN</h1>
     <button type="button" class="cbtn" onclick="logout()">Exit Admin</button>
@@ -140,87 +139,9 @@
         "https://mjcsupply.com",
         "https://craterlake.world"
       ]
-    ],
-    [
-      "TungTung",
-      [
-        "https://amazonaws.com",
-        "https://cloudfront.net",
-        "https://molnarjozsias.ro",
-        "https://saintpauljinju.com"
-      ]
     ]
   ],
-  "etc": [
-    [
-      "CoursAtlas",
-      []
-    ],
-    [
-      "TungTung",
-      [
-        "https://windctrl.md",
-        "https://vdthe.com",
-        "https://nutra-it.co.kr",
-        "https://spboootransauto.ru",
-        "https://customiseta.com.br",
-        "https://amazonaws.com",
-        "https://tungtung.chat",
-        "https://linodeobjects.com"
-      ]
-    ],
-    [
-      "Strawberry",
-      [
-        "https://windctrl.md",
-        "https://spboootransauto.ru",
-        "https://montanalibre.cl",
-        "https://nutra-it.co.kr",
-        "https://customiseta.com.br"
-      ]
-    ],
-    [
-      "Onyx",
-      [
-        "https://windctrl.md",
-        "https://vdthe.com",
-        "https://nutra-it.co.kr",
-        "https://spboootransauto.ru",
-        "https://customiseta.com.br"
-      ]
-    ],
-    [
-      "Flare",
-      [
-        "https://basem3nt.com",
-        "https://bestar.sg",
-        "https://chicagosbestbar.com",
-        "https://ilovecocktails.es",
-        "https://lalovelace.com",
-        "https://vdthe.com",
-        "https://spboootransauto.ru",
-        "https://montanalibre.cl",
-        "https://nutra-it.co.kr",
-        "https://customiseta.com.br"
-      ]
-    ],
-    [
-      "Rook",
-      [
-        "https://linodeobjects.com"
-      ]
-    ],
-    [
-      "Doge UB",
-      [
-        "https://linodeobjects.com"
-      ]
-    ],
-    [
-      "Glim",
-      []
-    ]
-  ]
+  "etc": []
 }
 </script>
 <script>
@@ -429,5 +350,6 @@ function cp(text, b, defaultLabel="Copy"){
 }
 </script>
 
-</body>
-</html>
+
+
+</body></html>
