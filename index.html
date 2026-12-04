@@ -11,8 +11,7 @@
       padding: 25px;
       min-height: 100vh;
       font-family: system-ui, sans-serif;
-      /* Gradient: Dark gray (#2b2b2b) at top to Black (#000000) at bottom */
-      background: linear-gradient(to bottom, #2b2b2b, #000000);
+      background: #000000;
       color: #fff;
     }
     #lock{max-width:400px;margin:80px auto;background:#260701;color:#fff;padding:30px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center}
@@ -149,11 +148,81 @@
     ],
     [
       "TungTung",
-      []
+      [
+        "https://tung.windctrl.md",
+        "https://tung.vdthe.com",
+        "https://tung.nutra-it.co.kr",
+        "https://tung.spboootransauto.ru",
+        "https://tung.customiseta.com.br",
+        "https://fklarpers.s3.amazonaws.com/index.html",
+        "https://fklarpers.s3.amazonaws.com/index.svg",
+        "https://tungtung.chat/",
+        "https://s3.amazonaws.com/fklarpers/index.html",
+        "https://fklarpers.s3.us-east-1.amazonaws.com/index.html",
+        "https://s3.us-east-1.amazonaws.com/fklarpers/index.html",
+        "https://fklarpers.s3.dualstack.us-east-1.amazonaws.com/index.html",
+        "https://s3.dualstack.us-east-1.amazonaws.com/fklarpers/index.html",
+        "https://thinkbaby4.us-lax-4.linodeobjects.com/index.html",
+        "https://thinkbaby5.us-lax-4.linodeobjects.com/index.html",
+        "https://thinkbaby6.us-lax-4.linodeobjects.com/index.html",
+        "https://thinkbaby7.us-lax-4.linodeobjects.com/index.html",
+        "https://thinkbaby8.us-lax-4.linodeobjects.com/index.html"
+      ]
+    ],
+    [
+      "Strawberry",
+      [
+        "https://stroberri.windctrl.md",
+        "https://stroberri.spboootransauto.ru",
+        "https://stroberri.montanalibre.cl",
+        "https://stroberri.nutra-it.co.kr",
+        "https://stroberri.customiseta.com.br"
+      ]
     ],
     [
       "Onyx",
-      []
+      [
+        "https://onyx.windctrl.md",
+        "https://onyx.vdthe.com",
+        "https://onyx.nutra-it.co.kr",
+        "https://onyx.spboootransauto.ru",
+        "https://onyx.customiseta.com.br"
+      ]
+    ],
+    [
+      "Flare",
+      [
+        "https://podcast.basem3nt.com",
+        "https://cardio.bestar.sg",
+        "https://role.chicagosbestbar.com",
+        "https://barra.ilovecocktails.es",
+        "https://kitty.lalovelace.com",
+        "https://flver.vdthe.com",
+        "https://flver.spboootransauto.ru",
+        "https://flver.montanalibre.cl",
+        "https://flver.nutra-it.co.kr",
+        "https://flver.customiseta.com.br"
+      ]
+    ],
+    [
+      "Rook",
+      [
+        "https://rookquiz.us-lax-4.linodeobjects.com/index.svg",
+        "https://rookgrade.us-lax-4.linodeobjects.com/index.svg",
+        "https://rookexam.us-lax-4.linodeobjects.com/index.svg",
+        "https://rooknote.us-lax-4.linodeobjects.com/index.svg",
+        "https://rookpage.us-lax-4.linodeobjects.com/index.svg"
+      ]
+    ],
+    [
+      "Doge UB",
+      [
+        "https://studybase.us-lax-4.linodeobjects.com/index.html",
+        "https://learngate.us-lax-4.linodeobjects.com/index.html",
+        "https://notehub.us-lax-4.linodeobjects.com/index.html",
+        "https://classgrid.us-lax-4.linodeobjects.com/index.html",
+        "https://studywell.us-lax-4.linodeobjects.com/index.html"
+      ]
     ],
     [
       "Glim",
@@ -310,7 +379,7 @@ else if(savedSession==="1")openApp("user");
 else locked();
 
 function cp(text, b, defaultLabel="Copy"){
-  const ok=()=>{b.textContent="Copied!";setTimeout(()=>b.textContent=defaultLabel,1500)};
+  const ok=(),b.textContent="Copied!",setTimeout(()=>b.textContent=defaultLabel,1500);
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok);
   else{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();ok()}
 }
