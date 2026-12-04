@@ -1,129 +1,487 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EKOS</title>
-  <style>
-    *{box-sizing:border-box}
-    body{
-      margin: 0;
-      padding: 25px;
-      min-height: 100vh;
-      font-family: system-ui, sans-serif;
-      background: #000000;
-      color: #fff;
-    }
-    #lock{max-width:400px;margin:80px auto;background:#260701;color:#fff;padding:30px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center}
-    #lock h2{margin:0 0 10px;font-size:1.8rem;letter-spacing:2px;font-weight:900}
-    #lock p{margin:0 0 20px;font-size:.95rem;color:#ddd}
-    #pw{width:100%;padding:12px;border-radius:8px;border:1px solid #555;font-size:1rem;margin-bottom:12px}
-    #ubtn{width:100%;background:#ffd60a;color:#111;border:1px solid #cca800;padding:12px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer}
-    #ubtn:disabled,#pw:disabled{opacity:.6;cursor:not-allowed}
-    #err{color:#ff6b6b;font-size:.9rem;font-weight:600;margin-top:12px;display:none}
-    #app,#admin{display:none}
-    .top-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:25px;flex-wrap:wrap}
-    .logo{font-size:2rem;font-weight:900;letter-spacing:2px;margin:0;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
-    .feedback-badge{background:#260701;color:#fff;padding:8px 12px;border-radius:8px;font-size:.75rem;line-height:1.35;box-shadow:0 3px 8px rgba(0,0,0,.25);max-width:250px;border:1px solid #4a1207}
-    .feedback-email-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
-    .feedback-badge a{color:#ffd60a;font-weight:700;text-decoration:none;word-break:break-all}
-    .feedback-badge a:hover{text-decoration:underline}
-    .mini-cbtn{background:#ffd60a;color:#111;border:1px solid #cca800;padding:2px 8px;border-radius:5px;font-size:.7rem;font-weight:700;cursor:pointer;white-space:nowrap}
-    .wrap{max-width:600px;margin:0 auto}
-    .tabs{display:flex;gap:12px;margin-bottom:25px}
-    .tbtn{flex:1;background:#260701;color:#fff;border:2px solid #260701;padding:14px;border-radius:10px;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all .2s}
-    .tbtn:hover{background:#3d0c02}
-    .tbtn.active{background:#ffd60a;color:#111;border-color:#cca800}
-    .grp{margin-bottom:15px}
-    .sbtn{width:100%;background:#260701;color:#fff;border:none;padding:16px 24px;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-    .sbtn:hover{background:#3d0c02}
-    .sbtn.on{border-radius:10px 10px 0 0}
-    .sbtn.on .arr{transform:rotate(180deg)}
-    .arr{transition:transform .2s}
-    .box{display:none;background:#fff;padding:15px 20px;border-radius:0 0 10px 10px;box-shadow:0 4px 10px rgba(0,0,0,.2);color:#111}
-    .box.on{display:block}
-    .bulk-bar{display:flex;gap:10px;padding-bottom:12px;margin-bottom:8px;border-bottom:2px solid #eee}
-    .bbtn{flex:1;background:#260701;color:#fff;border:none;padding:9px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer}
-    .bbtn.gold{background:#ffd60a;color:#111;border:1px solid #cca800}
-    .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;gap:10px}
-    .row:last-child{border-bottom:none}
-    .row a{color:#0056b3;text-decoration:none;font-weight:600;word-break:break-all}
-    .row-actions{display:flex;gap:6px;flex-shrink:0}
-    .empty-msg{color:#666;font-style:italic;font-size:.95rem;padding:4px 0}
-    .cbtn{background:#ffd60a;color:#111;border:1px solid #cca800;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
-    .obtn{background:#260701;color:#fff;border:1px solid #260701;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
-    .obtn:hover{background:#3d0c02}
-    .admin-card{background:#fff;color:#111;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 4px 10px rgba(0,0,0,.2);overflow:hidden}
-    .admin-cat-head{display:flex;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #eee}
-    .admin-input{flex:1;min-width:0;width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:6px;font-size:.95rem;font-family:inherit}
-    .admin-textarea{width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:6px;font-size:.9rem;font-family:inherit;resize:vertical;min-height:68px}
-    .del-btn{background:#d90429;color:#fff;border:none;padding:8px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
-    .add-btn{background:#2b9348;color:#fff;border:none;padding:8px 14px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
-    .add-row{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed #ddd}
-    .add-row-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .hint-text{font-size:.78rem;color:#666}
-    .publish-box{background:#260701;color:#fff;padding:18px;border-radius:10px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
-    .publish-box p{margin:0 0 12px;font-size:.9rem;color:#eee;line-height:1.4}
-    .pub-actions{display:flex;gap:10px;flex-wrap:wrap}
-    #back-admin-bar{display:none;background:#ffd60a;color:#111;padding:10px 16px;border-radius:8px;margin-bottom:16px;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EKOS</title>
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #080c12;
+  --panel: #151e2b;
+  --panel2: #202c3b;
+  --blue: #7898bb;
+  --blue-light: #a9c5e3;
+  --white: #f2f5f9;
+  --muted: #a3afbd;
+  --border: #35475b;
+}
+
+body {
+  margin: 0;
+  padding: 25px;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+/* PASSWORD SCREEN */
+
+#lock {
+  max-width: 400px;
+  margin: 80px auto;
+  background: var(--panel);
+  color: var(--white);
+  padding: 30px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 35px #0008;
+  text-align: center;
+}
+
+#lock h2 {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  letter-spacing: 3px;
+}
+
+#lock p { color: var(--muted); }
+
+.password-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+#pw {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: white;
+}
+
+.show-btn {
+  background: var(--panel2);
+  color: var(--blue-light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: .85rem;
+}
+
+#ubtn, .view-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+#ubtn {
+  background: var(--blue);
+  color: #080c12;
+  border: none;
+}
+
+.view-btn {
+  margin-top: 10px;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--border);
+}
+
+#err {
+  color: #ff8585;
+  font-size: .9rem;
+  margin-top: 12px;
+  display: none;
+}
+
+#app, #admin { display: none; }
+
+/* HEADER */
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 0;
+  color: var(--white);
+}
+
+.feedback-badge {
+  background: var(--panel);
+  color: var(--muted);
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: .75rem;
+  border: 1px solid var(--border);
+  max-width: 270px;
+}
+
+.feedback-email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.feedback-badge a {
+  color: var(--blue-light);
+  font-weight: 700;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.mini-cbtn {
+  background: var(--panel2);
+  color: white;
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: .7rem;
+}
+
+/* MAIN SITE */
+
+.wrap {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.tbtn {
+  flex: 1;
+  background: var(--panel);
+  color: var(--white);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.tbtn:hover, .sbtn:hover {
+  background: var(--panel2);
+}
+
+.tbtn.active {
+  background: var(--blue);
+  color: #080c12;
+  border-color: var(--blue);
+}
+
+.grp { margin-bottom: 15px; }
+
+.sbtn {
+  width: 100%;
+  background: var(--panel);
+  color: var(--white);
+  border: 1px solid var(--border);
+  padding: 16px 24px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sbtn.on { border-radius: 10px 10px 0 0; }
+.arr { transition: transform .2s; }
+.sbtn.on .arr { transform: rotate(180deg); }
+
+.box {
+  display: none;
+  background: #e8edf3;
+  padding: 15px 20px;
+  border-radius: 0 0 10px 10px;
+  color: #101820;
+}
+
+.box.on { display: block; }
+
+.bulk-bar {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #cbd3dd;
+}
+
+.bbtn {
+  flex: 1;
+  background: var(--panel2);
+  color: white;
+  border: none;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.bbtn.gold {
+  background: var(--blue);
+  color: #080c12;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid #ccd4dd;
+  gap: 10px;
+}
+
+.row:last-child { border: none; }
+
+.row a {
+  color: #244e79;
+  text-decoration: none;
+  font-weight: 650;
+  word-break: break-all;
+}
+
+.row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.empty-msg { color: #66717e; font-style: italic; }
+
+.cbtn {
+  background: var(--blue);
+  color: #080c12;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.obtn {
+  background: var(--panel2);
+  color: white;
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+}
+
+#back-admin-bar {
+  display: none;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 12px 15px;
+  border-radius: 9px;
+  margin-bottom: 20px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ADMIN */
+
+.admin-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.admin-cat-head {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-input, .admin-textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: white;
+  font-family: inherit;
+}
+
+.admin-input { flex: 1; min-width: 0; }
+.admin-textarea { resize: vertical; min-height: 65px; }
+
+.del-btn {
+  background: #9d3846;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.add-btn {
+  background: var(--blue);
+  color: #080c12;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.add-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.add-row-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.hint-text { font-size: .78rem; color: var(--muted); }
+
+.publish-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.publish-box p {
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.pub-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media(max-width:450px) {
+  body { padding: 15px; }
+  .top-bar { align-items: center; }
+  .logo { font-size: 1.7rem; }
+}
+</style>
 </head>
+
 <body>
 
+<!-- PASSWORD -->
+
 <div id="lock">
-  <h2>EKOS</h2><p>Enter password to access</p>
+  <h2>EKOS</h2>
+  <p>Admin access</p>
+
   <form onsubmit="auth(event)">
-    <input type="password" id="pw" placeholder="Password" required autofocus>
-    <button type="submit" id="ubtn">Enter</button>
+    <div class="password-row">
+      <input type="password" id="pw" placeholder="Password" required>
+      <button type="button" class="show-btn" onclick="togglePassword()" id="showBtn">Show</button>
+    </div>
+    <button type="submit" id="ubtn">Enter Admin</button>
   </form>
-  <div id="err"></div>
+
+  <button class="view-btn" onclick="viewSite()">View Website</button>
+  <div id="err">Incorrect password.</div>
 </div>
 
+<!-- NORMAL WEBSITE -->
+
 <div id="app">
+
   <div id="back-admin-bar">
-    <span>Previewing site changes</span>
-    <button type="button" class="obtn" onclick="returnToAdmin()">Back to Admin</button>
+    <span>Previewing website</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="obtn" onclick="returnToAdmin()">Back to Admin</button>
+      <button class="obtn" onclick="logout()">EXIT</button>
+    </div>
   </div>
+
   <div class="top-bar">
     <h1 class="logo">EKOS</h1>
+
     <div class="feedback-badge">
-      <span>If you have any good sites, suggestions, or corrections:</span>
+      <span>Good sites, suggestions, or corrections?</span>
       <div class="feedback-email-row">
         <a href="mailto:ekos.929292@gmail.com">ekos.929292@gmail.com</a>
-        <button type="button" class="mini-cbtn" onclick="cp('ekos.929292@gmail.com', this, 'Copy')">Copy</button>
+        <button class="mini-cbtn" onclick="cp('ekos.929292@gmail.com',this,'Copy')">Copy</button>
       </div>
     </div>
   </div>
+
   <div class="wrap">
     <div class="tabs">
-      <button type="button" class="tbtn active" id="btn-jv" onclick="switchTab('jv')">JV</button>
-      <button type="button" class="tbtn" id="btn-etc" onclick="switchTab('etc')">etc</button>
+      <button class="tbtn active" id="btn-jv" onclick="switchTab('jv')">JV</button>
+      <button class="tbtn" id="btn-etc" onclick="switchTab('etc')">etc</button>
     </div>
     <div id="list"></div>
   </div>
 </div>
 
+<!-- ADMIN PANEL -->
+
 <div id="admin">
+
   <div class="top-bar">
     <h1 class="logo">EKOS ADMIN</h1>
-    <button type="button" class="cbtn" onclick="logout()">Exit Admin</button>
+    <button class="cbtn" onclick="logout()">EXIT</button>
   </div>
+
   <div class="wrap">
+
     <div class="publish-box">
-      <p><strong>How to save changes to GitHub:</strong><br>1. Add or remove sites below.<br>2. Click <b>Copy Updated HTML</b>.<br>3. Paste and commit it into your GitHub <code>index.html</code> file.</p>
+      <p>
+        <strong>How to save changes to GitHub:</strong><br>
+        1. Add or remove sites below.<br>
+        2. Click Copy Updated HTML.<br>
+        3. Paste into your GitHub index.html and commit.
+      </p>
       <div class="pub-actions">
-        <button type="button" class="bbtn gold" onclick="exportHTML(this)">Copy Updated HTML for GitHub</button>
-        <button type="button" class="bbtn" onclick="previewSite()">Preview Changes</button>
+        <button class="bbtn gold" onclick="exportHTML()">Copy Updated HTML for GitHub</button>
+        <button class="bbtn" onclick="previewSite()">Preview Changes</button>
       </div>
     </div>
+
     <div class="tabs">
-      <button type="button" class="tbtn active" id="abtn-jv" onclick="switchAdminTab('jv')">Edit JV</button>
-      <button type="button" class="tbtn" id="abtn-etc" onclick="switchAdminTab('etc')">Edit etc</button>
+      <button class="tbtn active" id="abtn-jv" onclick="switchAdminTab('jv')">Edit JV</button>
+      <button class="tbtn" id="abtn-etc" onclick="switchAdminTab('etc')">Edit etc</button>
     </div>
+
     <div class="admin-card" style="display:flex;gap:8px">
-      <input type="text" id="new-cat-name" class="admin-input" placeholder="New category name (e.g. Nova)" onkeydown="if(event.key==='Enter')addCategory()">
-      <button type="button" class="add-btn" onclick="addCategory()">+ Add Category</button>
+      <input type="text" id="new-cat-name" class="admin-input" placeholder="New category name">
+      <button class="add-btn" onclick="addCategory()">+ Add Category</button>
     </div>
+
     <div id="admin-list"></div>
   </div>
 </div>
@@ -134,8 +492,369 @@
   "etc": []
 }
 </script>
+
 <script>
-// Your JavaScript logic goes here
+// CHANGE THIS TO YOUR ADMIN PASSWORD
+const ADMIN_PASSWORD = "change-this-password";
+
+let data = {
+  jv: [],
+  etc: []
+};
+
+let currentTab = "jv";
+let adminTab = "jv";
+let previewing = false;
+
+// PASSWORD
+
+function togglePassword() {
+  const pw = document.getElementById("pw");
+  const btn = document.getElementById("showBtn");
+
+  pw.type = pw.type === "password" ? "text" : "password";
+  btn.textContent = pw.type === "password" ? "Show" : "Hide";
+}
+
+function auth(e) {
+  e.preventDefault();
+
+  if (document.getElementById("pw").value === ADMIN_PASSWORD) {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("admin").style.display = "block";
+    document.getElementById("pw").value = "";
+    document.getElementById("err").style.display = "none";
+    renderAdmin();
+  } else {
+    document.getElementById("err").style.display = "block";
+  }
+}
+
+function viewSite() {
+  document.getElementById("lock").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("back-admin-bar").style.display = "none";
+  renderSite();
+}
+
+function logout() {
+  previewing = false;
+  document.getElementById("admin").style.display = "none";
+  document.getElementById("app").style.display = "none";
+  document.getElementById("lock").style.display = "block";
+  document.getElementById("back-admin-bar").style.display = "none";
+  document.getElementById("pw").value = "";
+}
+
+function previewSite() {
+  previewing = true;
+  document.getElementById("admin").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("back-admin-bar").style.display = "flex";
+  renderSite();
+}
+
+function returnToAdmin() {
+  previewing = false;
+  document.getElementById("app").style.display = "none";
+  document.getElementById("admin").style.display = "block";
+  document.getElementById("back-admin-bar").style.display = "none";
+  renderAdmin();
+}
+
+// WEBSITE
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById("btn-jv").classList.toggle("active", tab === "jv");
+  document.getElementById("btn-etc").classList.toggle("active", tab === "etc");
+  renderSite();
+}
+
+function renderSite() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  (data[currentTab] || []).forEach((cat, index) => {
+    const group = document.createElement("div");
+    group.className = "grp";
+
+    const btn = document.createElement("button");
+    btn.className = "sbtn";
+    btn.innerHTML = `<span></span><span class="arr">⌄</span>`;
+    btn.firstElementChild.textContent = cat.name;
+
+    const box = document.createElement("div");
+    box.className = "box";
+
+    btn.onclick = () => {
+      btn.classList.toggle("on");
+      box.classList.toggle("on");
+    };
+
+    const bulk = document.createElement("div");
+    bulk.className = "bulk-bar";
+
+    const openAll = document.createElement("button");
+    openAll.className = "bbtn";
+    openAll.textContent = "Open All";
+    openAll.onclick = () => {
+      cat.sites.forEach(site => {
+        if (site.url) window.open(site.url, "_blank", "noopener");
+      });
+    };
+
+    const copyAll = document.createElement("button");
+    copyAll.className = "bbtn gold";
+    copyAll.textContent = "Copy Links";
+    copyAll.onclick = () => {
+      cp(cat.sites.map(s => s.url).join("\n"), copyAll, "Copied");
+    };
+
+    bulk.append(openAll, copyAll);
+    box.appendChild(bulk);
+
+    if (!cat.sites.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-msg";
+      empty.textContent = "No sites added yet.";
+      box.appendChild(empty);
+    }
+
+    cat.sites.forEach(site => {
+      const row = document.createElement("div");
+      row.className = "row";
+
+      const link = document.createElement("a");
+      link.href = site.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = site.name;
+
+      const actions = document.createElement("div");
+      actions.className = "row-actions";
+
+      const copy = document.createElement("button");
+      copy.className = "cbtn";
+      copy.textContent = "Copy";
+      copy.onclick = () => cp(site.url, copy, "Copied");
+
+      const open = document.createElement("a");
+      open.className = "obtn";
+      open.href = site.url;
+      open.target = "_blank";
+      open.rel = "noopener noreferrer";
+      open.textContent = "Open";
+
+      actions.append(copy, open);
+      row.append(link, actions);
+      box.appendChild(row);
+    });
+
+    group.append(btn, box);
+    list.appendChild(group);
+  });
+}
+
+// ADMIN EDITING
+
+function switchAdminTab(tab) {
+  adminTab = tab;
+  document.getElementById("abtn-jv").classList.toggle("active", tab === "jv");
+  document.getElementById("abtn-etc").classList.toggle("active", tab === "etc");
+  renderAdmin();
+}
+
+function renderAdmin() {
+  const container = document.getElementById("admin-list");
+  container.innerHTML = "";
+
+  data[adminTab].forEach((cat, index) => {
+    const card = document.createElement("div");
+    card.className = "admin-card";
+
+    const head = document.createElement("div");
+    head.className = "admin-cat-head";
+
+    const name = document.createElement("input");
+    name.className = "admin-input";
+    name.value = cat.name;
+    name.placeholder = "Category name";
+    name.onchange = () => {
+      cat.name = name.value;
+      saveData();
+    };
+
+    const del = document.createElement("button");
+    del.className = "del-btn";
+    del.textContent = "Delete";
+    del.onclick = () => {
+      if (confirm("Delete this category and all its sites?")) {
+        data[adminTab].splice(index, 1);
+        saveData();
+        renderAdmin();
+      }
+    };
+
+    head.append(name, del);
+    card.appendChild(head);
+
+    cat.sites.forEach((site, i) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;gap:8px;margin-bottom:8px;";
+
+      const siteName = document.createElement("input");
+      siteName.className = "admin-input";
+      siteName.placeholder = "Site name";
+      siteName.value = site.name;
+
+      const url = document.createElement("input");
+      url.className = "admin-input";
+      url.placeholder = "https://example.com";
+      url.value = site.url;
+
+      const remove = document.createElement("button");
+      remove.className = "del-btn";
+      remove.textContent = "X";
+      remove.onclick = () => {
+        cat.sites.splice(i, 1);
+        saveData();
+        renderAdmin();
+      };
+
+      siteName.onchange = () => {
+        site.name = siteName.value;
+        saveData();
+      };
+
+      url.onchange = () => {
+        site.url = url.value;
+        saveData();
+      };
+
+      row.append(siteName, url, remove);
+      card.appendChild(row);
+    });
+
+    const add = document.createElement("div");
+    add.className = "add-row";
+
+    const newName = document.createElement("input");
+    newName.className = "admin-input";
+    newName.placeholder = "New site name";
+
+    const newUrl = document.createElement("input");
+    newUrl.className = "admin-input";
+    newUrl.placeholder = "https://example.com";
+
+    const footer = document.createElement("div");
+    footer.className = "add-row-footer";
+
+    const hint = document.createElement("span");
+    hint.className = "hint-text";
+    hint.textContent = "Add a new website";
+
+    const addBtn = document.createElement("button");
+    addBtn.className = "add-btn";
+    addBtn.textContent = "+ Add Site";
+
+    addBtn.onclick = () => {
+      if (!newName.value.trim() || !newUrl.value.trim()) {
+        alert("Enter both a site name and URL.");
+        return;
+      }
+
+      let siteUrl = newUrl.value.trim();
+      if (!/^https?:\/\//i.test(siteUrl)) {
+        siteUrl = "https://" + siteUrl;
+      }
+
+      try {
+        const parsed = new URL(siteUrl);
+        if (!["http:", "https:"].includes(parsed.protocol)) throw new Error();
+      } catch {
+        alert("Enter a valid website URL.");
+        return;
+      }
+
+      cat.sites.push({
+        name: newName.value.trim(),
+        url: siteUrl
+      });
+
+      saveData();
+      renderAdmin();
+    };
+
+    footer.append(hint, addBtn);
+    add.append(newName, newUrl, footer);
+    card.appendChild(add);
+    container.appendChild(card);
+  });
+}
+
+function addCategory() {
+  const input = document.getElementById("new-cat-name");
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  data[adminTab].push({
+    name,
+    sites: []
+  });
+
+  input.value = "";
+  saveData();
+  renderAdmin();
+}
+
+// DATA
+
+function saveData() {
+  document.getElementById("site-data").textContent =
+    JSON.stringify(data, null, 2);
+}
+
+function cp(text, button, original) {
+  navigator.clipboard.writeText(text).then(() => {
+    const old = button.textContent;
+    button.textContent = original === "Copy" ? "Copied!" : "Copied!";
+    setTimeout(() => button.textContent = old, 1500);
+  }).catch(() => alert("Copy failed. Please copy manually."));
+}
+
+// EXPORT
+
+function exportHTML() {
+  saveData();
+
+  const html = "<!DOCTYPE html>\n" +
+    document.documentElement.outerHTML;
+
+  const blob = new Blob([html], {type: "text/html"});
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "index.html";
+  a.click();
+
+  URL.revokeObjectURL(url);
+  alert("Updated HTML downloaded! Upload it to GitHub.");
+}
+
+// INITIAL DATA
+
+try {
+  const initial = JSON.parse(
+    document.getElementById("site-data").textContent
+  );
+
+  if (initial.jv && initial.etc) data = initial;
+} catch (e) {
+  console.error("Could not load site data", e);
+}
 </script>
 
 </body>
