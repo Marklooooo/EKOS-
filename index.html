@@ -149,79 +149,79 @@
     [
       "TungTung",
       [
-        "https://tung.windctrl.md",
-        "https://tung.vdthe.com",
-        "https://tung.nutra-it.co.kr",
-        "https://tung.spboootransauto.ru",
-        "https://tung.customiseta.com.br",
-        "https://fklarpers.s3.amazonaws.com/index.html",
-        "https://fklarpers.s3.amazonaws.com/index.svg",
-        "https://tungtung.chat/",
-        "https://s3.amazonaws.com/fklarpers/index.html",
-        "https://fklarpers.s3.us-east-1.amazonaws.com/index.html",
-        "https://s3.us-east-1.amazonaws.com/fklarpers/index.html",
-        "https://fklarpers.s3.dualstack.us-east-1.amazonaws.com/index.html",
-        "https://s3.dualstack.us-east-1.amazonaws.com/fklarpers/index.html",
-        "https://thinkbaby4.us-lax-4.linodeobjects.com/index.html",
-        "https://thinkbaby5.us-lax-4.linodeobjects.com/index.html",
-        "https://thinkbaby6.us-lax-4.linodeobjects.com/index.html",
-        "https://thinkbaby7.us-lax-4.linodeobjects.com/index.html",
-        "https://thinkbaby8.us-lax-4.linodeobjects.com/index.html"
+        "https://windctrl.md",
+        "https://vdthe.com",
+        "https://nutra-it.co.kr",
+        "https://spboootransauto.ru",
+        "https://customiseta.com.br",
+        "https://amazonaws.com",
+        "https://amazonaws.com",
+        "https://tungtung.chat",
+        "https://amazonaws.com",
+        "https://amazonaws.com",
+        "https://amazonaws.com",
+        "https://amazonaws.com",
+        "https://amazonaws.com",
+        "https://linodeobjects.com",
+        "https://linodeobjects.com",
+        "https://linodeobjects.com",
+        "https://linodeobjects.com",
+        "https://linodeobjects.com"
       ]
     ],
     [
       "Strawberry",
       [
-        "https://stroberri.windctrl.md",
-        "https://stroberri.spboootransauto.ru",
-        "https://stroberri.montanalibre.cl",
-        "https://stroberri.nutra-it.co.kr",
-        "https://stroberri.customiseta.com.br"
+        "https://windctrl.md",
+        "https://spboootransauto.ru",
+        "https://montanalibre.cl",
+        "https://nutra-it.co.kr",
+        "https://customiseta.com.br"
       ]
     ],
     [
       "Onyx",
       [
-        "https://onyx.windctrl.md",
-        "https://onyx.vdthe.com",
-        "https://onyx.nutra-it.co.kr",
-        "https://onyx.spboootransauto.ru",
-        "https://onyx.customiseta.com.br"
+        "https://windctrl.md",
+        "https://vdthe.com",
+        "https://nutra-it.co.kr",
+        "https://spboootransauto.ru",
+        "https://customiseta.com.br"
       ]
     ],
     [
       "Flare",
       [
-        "https://podcast.basem3nt.com",
-        "https://cardio.bestar.sg",
-        "https://role.chicagosbestbar.com",
-        "https://barra.ilovecocktails.es",
-        "https://kitty.lalovelace.com",
-        "https://flver.vdthe.com",
-        "https://flver.spboootransauto.ru",
-        "https://flver.montanalibre.cl",
-        "https://flver.nutra-it.co.kr",
-        "https://flver.customiseta.com.br"
+        "https://basem3nt.com",
+        "https://bestar.sg",
+        "https://chicagosbestbar.com",
+        "https://ilovecocktails.es",
+        "https://lalovelace.com",
+        "https://vdthe.com",
+        "https://spboootransauto.ru",
+        "https://montanalibre.cl",
+        "https://nutra-it.co.kr",
+        "https://customiseta.com.br"
       ]
     ],
     [
       "Rook",
       [
-        "https://rookquiz.us-lax-4.linodeobjects.com/index.svg",
-        "https://rookgrade.us-lax-4.linodeobjects.com/index.svg",
-        "https://rookexam.us-lax-4.linodeobjects.com/index.svg",
-        "https://rooknote.us-lax-4.linodeobjects.com/index.svg",
-        "https://rookpage.us-lax-4.linodeobjects.com/index.svg"
+        "https://linodeobjects.com",
+        "https://linodeobjects.com",
+        "https://linodeobjects.com",
+        "https://linodeobjects.com",
+        "https://linodeobjects.com"
       ]
     ],
     [
       "Doge UB",
       [
-        "https://studybase.us-lax-4.linodeobjects.com/index.html",
-        "https://learngate.us-lax-4.linodeobjects.com/index.html",
-        "https://notehub.us-lax-4.linodeobjects.com/index.html",
-        "https://classgrid.us-lax-4.linodeobjects.com/index.html",
-        "https://studywell.us-lax-4.linodeobjects.com/index.html"
+        "https://linodeobjects.com",
+        "https://linodeobjects.com",
+        "https://linodeobjects.com",
+        "https://linodeobjects.com",
+        "https://linodeobjects.com"
       ]
     ],
     [
@@ -231,7 +231,6 @@
   ]
 }
 </script>
-
 <script>
 let SITE_DATA = JSON.parse(document.getElementById("site-data").textContent);
 let currentAdminTab = "jv";
@@ -332,7 +331,6 @@ function exportHTML(btn){
   clone.querySelector("#site-data").textContent = "\n" + JSON.stringify(SITE_DATA, null, 2) + "\n";
   cp("<!DOCTYPE html>\n" + clone.outerHTML, btn, "Copy Updated HTML for GitHub");
 }
-
 const pw=document.getElementById("pw"),ub=document.getElementById("ubtn"),er=document.getElementById("err");
 let tm;
 
@@ -379,7 +377,7 @@ else if(savedSession==="1")openApp("user");
 else locked();
 
 function cp(text, b, defaultLabel="Copy"){
-  const ok=(),b.textContent="Copied!",setTimeout(()=>b.textContent=defaultLabel,1500);
+  const ok=()=>{b.textContent="Copied!";setTimeout(()=>b.textContent=defaultLabel,1500);};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok);
   else{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();ok()}
 }
