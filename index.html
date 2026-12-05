@@ -130,13 +130,104 @@
 
 <script id="site-data" type="application/json">
 {
-  "jv": [],
-  "etc": []
+  "jv": {
+    "General": []
+  },
+  "etc": {
+    "General": []
+  }
 }
 </script>
 <script>
-// Your JavaScript logic goes here
-</script>
+  let siteData = JSON.parse(document.getElementById('site-data').textContent);
+  let currentTab = 'jv';
+  let currentAdminTab = 'jv';
+  const correctPassword = "admin"; // Change this password to whatever you like!
 
-</body>
-</html>
+  function auth(e) {
+    e.preventDefault();
+    const pw = document.getElementById('pw').value;
+    if (pw === correctPassword) {
+      document.getElementById('lock').style.display = 'none';
+      if (pw === correctPassword && pw === "admin") {
+        // If password is admin, go to admin panel, otherwise regular app
+        // Let's make password "admin" open the admin panel, or you can adjust:
+        document.getElementById('admin').style.display = 'block';
+        renderAdmin();
+      } else {
+        document.getElementById('app').style.display = 'block';
+        renderApp();
+      }
+    } else {
+      const err = document.getElementById('err');
+      err.style.display = 'block';
+      err.textContent = 'Incorrect password.';
+    }
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.getElementById('btn-jv').classList.toggle('active', tab === 'jv');
+    document.getElementById('btn-etc').classList.toggle('active', tab === 'etc');
+    renderApp();
+  }
+
+  function switchAdminTab(tab) {
+    currentAdminTab = tab;
+    document.getElementById('abtn-jv').classList.toggle('active', tab === 'jv');
+    document.getElementById('abtn-etc').classList.toggle('active', tab === 'etc');
+    renderAdmin();
+  }
+
+  function renderApp() {
+    const listEl = document.getElementById('list');
+    const data = siteData[currentTab] || {};
+    let html = '';
+    
+    for (const [catName, links] of Object.entries(data)) {
+      html += `
+        <div class="grp">
+          <button type="button" class="sbtn" onclick="this.classList.toggle('on');this.nextElementSibling.classList.toggle('on')">
+            <span>${catName}</span>
+            <span class="arr">▼</span>
+          </button>
+          <div class="box">
+            ${links.length === 0 ? '<div class="empty-msg">No links here yet.</div>' : links.map(l => `
+              <div class="row">
+                <a href="${l.url}" target="_blank">${l.name}</a>
+                <a href="${l.url}" target="_blank" class="cbtn">Open</a>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    listEl.innerHTML = html;
+  }
+
+  function renderAdmin() {
+    const listEl = document.getElementById('admin-list');
+    const data = siteData[currentAdminTab] || {};
+    let html = '';
+
+    for (const [catName, links] of Object.entries(data)) {
+      html += `
+        <div class="admin-card">
+          <div class="admin-cat-head">
+            <input type="text" class="admin-input" value="${catName}" onchange="renameCategory('${currentAdminTab}', '${catName}', this.value)">
+            <button type="button" class="del-btn" onclick="deleteCategory('${currentAdminTab}', '${catName}')">Delete Category</button>
+          </div>
+          <div>
+            ${links.map((l, idx) => `
+              <div class="row" style="padding: 6px 0;">
+                <input type="text" class="admin-input" value="${l.name}" placeholder="Site Name" onchange="updateLink('${currentAdminTab}', '${catName}', ${idx}, 'name', this.value)">
+                <input type="text" class="admin-input" value="${l.url}" placeholder="URL" onchange="updateLink('${currentAdminTab}', '${catName}', ${idx}, 'url', this.value)">
+                <button type="button" class="del-btn" onclick="removeLink('${currentAdminTab}', '${catName}', ${idx})">X</button>
+              </div>
+            `).join('')}
+          </div>
+          <div class="add-row">
+            <input type="text" id="name-${currentAdminTab}-${catName}" class="admin-input" placeholder="New site name">
+            <input type="text" id="url-${currentAdminTab}-${catName}" class="admin-input" placeholder="https://example.com">
+            <div class="add-row-footer">
+              <span class="hint
