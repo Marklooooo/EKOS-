@@ -22,7 +22,8 @@
     .pw-wrap{position:relative;margin-bottom:12px}
     #pw{width:100%;padding:12px 62px 12px 12px;border-radius:8px;border:1px solid #555;font-size:1rem;margin:0}
     .toggle-pw{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#260701;color:#ffd60a;border:1px solid #555;padding:5px 9px;border-radius:6px;font-size:.75rem;font-weight:700;cursor:pointer}
-    .toggle-pw:hover{background:#3d0c02}
+    .toggle-pw:hover:not(:disabled){background:#3d0c02}
+    .toggle-pw:disabled{opacity:.5;cursor:not-allowed}
 
     #ubtn{width:100%;background:#ffd60a;color:#111;border:1px solid #cca800;padding:12px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer}
     #ubtn:disabled,#pw:disabled{opacity:.6;cursor:not-allowed}
@@ -81,7 +82,7 @@
   <form onsubmit="auth(event)">
     <div class="pw-wrap">
       <input type="password" id="pw" placeholder="Password" required autofocus>
-      <button type="button" class="toggle-pw" onclick="togglePassword(this)">Show</button>
+      <button type="button" id="toggle-pw-btn" class="toggle-pw" onclick="togglePassword(this)">Show</button>
     </div>
     <button type="submit" id="ubtn">Enter</button>
   </form>
@@ -160,9 +161,57 @@
   let currentAdminTab = 'jv';
   let isAdminSession = false;
 
-  // Set your passwords here:
-  const adminPassword = "admin";
-  const userPassword = "user";
+  // Exact passwords requested:
+  const adminPassword = "AdMiN";
+  const userPassword = "User";
+
+  // Lockout settings (3 tries, 1 hour lock):
+  const MAX_TRIES = 3;
+  const LOCK_DURATION_MS = 60 * 60 * 1000; // 1 hour
+  let lockTimer = null;
+
+  function checkLockout() {
+    const lockUntil = parseInt(localStorage.getItem('ekos_lock_until') || '0', 10);
+    const now = Date.now();
+    const pwInput = document.getElementById('pw');
+    const ubtn = document.getElementById('ubtn');
+    const toggleBtn = document.getElementById('toggle-pw-btn');
+    const err = document.getElementById('err');
+
+    if (lockUntil > now) {
+      pwInput.disabled = true;
+      ubtn.disabled = true;
+      toggleBtn.disabled = true;
+      err.style.display = 'block';
+
+      const remainingMs = lockUntil - now;
+      const mins = Math.floor(remainingMs / 60000);
+      const secs = Math.floor((remainingMs % 60000) / 1000);
+      err.textContent = `Too many wrong attempts. Locked for ${mins}m ${secs}s.`;
+
+      if (!lockTimer) {
+        lockTimer = setInterval(checkLockout, 1000);
+      }
+      return true;
+    } else {
+      if (lockTimer) {
+        clearInterval(lockTimer);
+        lockTimer = null;
+      }
+      if (lockUntil > 0) {
+        localStorage.removeItem('ekos_lock_until');
+        localStorage.setItem('ekos_tries', '0');
+        err.style.display = 'none';
+      }
+      pwInput.disabled = false;
+      ubtn.disabled = false;
+      toggleBtn.disabled = false;
+      return false;
+    }
+  }
+
+  // Run check immediately when page loads
+  checkLockout();
 
   function togglePassword(btn) {
     const pwInput = document.getElementById('pw');
@@ -177,24 +226,44 @@
 
   function auth(e) {
     e.preventDefault();
+    if (checkLockout()) return;
+
     const pw = document.getElementById('pw').value;
     const err = document.getElementById('err');
 
     if (pw === adminPassword) {
+      // Reset tries to 0 on success
+      localStorage.setItem('ekos_tries', '0');
+      localStorage.removeItem('ekos_lock_until');
+
       isAdminSession = true;
       err.style.display = 'none';
       document.getElementById('lock').style.display = 'none';
       document.getElementById('to-admin-btn').style.display = 'inline-block';
       goToAdmin();
     } else if (pw === userPassword) {
+      // Reset tries to 0 on success
+      localStorage.setItem('ekos_tries', '0');
+      localStorage.removeItem('ekos_lock_until');
+
       isAdminSession = false;
       err.style.display = 'none';
       document.getElementById('lock').style.display = 'none';
       document.getElementById('to-admin-btn').style.display = 'none';
       goToNormal();
     } else {
-      err.style.display = 'block';
-      err.textContent = 'Incorrect password.';
+      let tries = parseInt(localStorage.getItem('ekos_tries') || '0', 10) + 1;
+      localStorage.setItem('ekos_tries', tries.toString());
+
+      if (tries >= MAX_TRIES) {
+        localStorage.setItem('ekos_lock_until', (Date.now() + LOCK_DURATION_MS).toString());
+        document.getElementById('pw').value = '';
+        checkLockout();
+      } else {
+        const left = MAX_TRIES - tries;
+        err.style.display = 'block';
+        err.textContent = `Incorrect password. ${left} ${left === 1 ? 'try' : 'tries'} left.`;
+      }
     }
   }
 
@@ -220,8 +289,9 @@
     const pwInput = document.getElementById('pw');
     pwInput.value = '';
     pwInput.type = 'password';
-    document.querySelector('.toggle-pw').textContent = 'Show';
+    document.getElementById('toggle-pw-btn').textContent = 'Show';
     document.getElementById('err').style.display = 'none';
+    checkLockout();
   }
 
   function switchTab(tab) {
