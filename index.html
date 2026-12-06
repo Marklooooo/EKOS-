@@ -186,7 +186,7 @@
       const remainingMs = lockUntil - now;
       const mins = Math.floor(remainingMs / 60000);
       const secs = Math.floor((remainingMs % 60000) / 1000);
-      err.textContent = `Too many wrong attempts. Locked for ${mins}m${secs}s.`;
+      err.textContent = `Too many wrong attempts. Locked for ${mins}m ${secs}s.`;
 
       if (!lockTimer) {
         lockTimer = setInterval(checkLockout, 1000);
@@ -261,7 +261,7 @@
       } else {
         const left = MAX_TRIES - tries;
         err.style.display = 'block';
-        err.textContent = `Incorrect password. ${left}${left === 1 ? 'try' : 'tries'} left.`;
+        err.textContent = `Incorrect password. ${left} ${left === 1 ? 'try' : 'tries'} left.`;
       }
     }
   }
@@ -362,4 +362,87 @@
             <input type="text" id="url-${currentAdminTab}-${catName}" class="admin-input" placeholder="https://example.com">
             <div class="add-row-footer">
               <span class="hint-text">Add a new link to ${catName}</span>
-              <button type="button" class="add-btn" onclick="addLink('${currentAdminTab}', '${cat
+              <button type="button" class="add-btn" onclick="addLink('${currentAdminTab}', '${catName}')">+ Add Site</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    listEl.innerHTML = html;
+  }
+
+  function addCategory() {
+    const input = document.getElementById('new-cat-name');
+    const name = input.value.trim();
+    if (!name) return;
+    if (!siteData[currentAdminTab]) siteData[currentAdminTab] = {};
+    if (siteData[currentAdminTab][name]) {
+      alert('Category already exists!');
+      return;
+    }
+    siteData[currentAdminTab][name] = [];
+    input.value = '';
+    renderAdmin();
+  }
+
+  function deleteCategory(tab, catName) {
+    if (confirm(`Delete category "${catName}" and all its links?`)) {
+      delete siteData[tab][catName];
+      renderAdmin();
+    }
+  }
+
+  function renameCategory(tab, oldName, newName) {
+    newName = newName.trim();
+    if (!newName || oldName === newName) return;
+    if (siteData[tab][newName]) {
+      alert('Category name already exists!');
+      renderAdmin();
+      return;
+    }
+    siteData[tab][newName] = siteData[tab][oldName];
+    delete siteData[tab][oldName];
+    renderAdmin();
+  }
+
+  function addLink(tab, catName) {
+    const nameInput = document.getElementById(`name-${tab}-${catName}`);
+    const urlInput = document.getElementById(`url-${tab}-${catName}`);
+    const name = nameInput.value.trim();
+    let url = urlInput.value.trim();
+    if (!name || !url) {
+      alert('Please enter both name and URL.');
+      return;
+    }
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      url = 'https://' + url;
+    }
+    siteData[tab][catName].push({ name, url });
+    renderAdmin();
+  }
+
+  function updateLink(tab, catName, idx, field, value) {
+    siteData[tab][catName][idx][field] = value.trim();
+  }
+
+  function removeLink(tab, catName, idx) {
+    siteData[tab][catName].splice(idx, 1);
+    renderAdmin();
+  }
+
+  function cp(text, btn, originalText) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = originalText, 2000);
+    });
+  }
+
+  function exportHTML(btn) {
+    document.getElementById('site-data').textContent = JSON.stringify(siteData, null, 2);
+    const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    cp(fullHtml, btn, 'Copy Updated HTML for GitHub');
+    alert('Updated HTML copied to clipboard! Paste it into your GitHub index.html file.');
+  }
+</script>
+</body>
+</html>
