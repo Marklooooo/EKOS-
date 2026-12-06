@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EKOS</title>
@@ -17,20 +16,12 @@
     #lock{max-width:400px;margin:80px auto;background:#260701;color:#fff;padding:30px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center}
     #lock h2{margin:0 0 10px;font-size:1.8rem;letter-spacing:2px;font-weight:900}
     #lock p{margin:0 0 20px;font-size:.95rem;color:#ddd}
-    
-    /* Password wrapper for Show/Hide button */
-    .pw-wrap{position:relative;margin-bottom:12px}
-    #pw{width:100%;padding:12px 62px 12px 12px;border-radius:8px;border:1px solid #555;font-size:1rem;margin:0}
-    .toggle-pw{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#260701;color:#ffd60a;border:1px solid #555;padding:5px 9px;border-radius:6px;font-size:.75rem;font-weight:700;cursor:pointer}
-    .toggle-pw:hover:not(:disabled){background:#3d0c02}
-    .toggle-pw:disabled{opacity:.5;cursor:not-allowed}
-
+    #pw{width:100%;padding:12px;border-radius:8px;border:1px solid #555;font-size:1rem;margin-bottom:12px}
     #ubtn{width:100%;background:#ffd60a;color:#111;border:1px solid #cca800;padding:12px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer}
     #ubtn:disabled,#pw:disabled{opacity:.6;cursor:not-allowed}
     #err{color:#ff6b6b;font-size:.9rem;font-weight:600;margin-top:12px;display:none}
     #app,#admin{display:none}
     .top-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:25px;flex-wrap:wrap}
-    .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
     .logo{font-size:2rem;font-weight:900;letter-spacing:2px;margin:0;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
     .feedback-badge{background:#260701;color:#fff;padding:8px 12px;border-radius:8px;font-size:.75rem;line-height:1.35;box-shadow:0 3px 8px rgba(0,0,0,.25);max-width:250px;border:1px solid #4a1207}
     .feedback-email-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
@@ -59,7 +50,7 @@
     .row-actions{display:flex;gap:6px;flex-shrink:0}
     .empty-msg{color:#666;font-style:italic;font-size:.95rem;padding:4px 0}
     .cbtn{background:#ffd60a;color:#111;border:1px solid #cca800;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
-    .obtn{background:#260701;color:#fff;border:1px solid #4a1207;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+    .obtn{background:#260701;color:#fff;border:1px solid #260701;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
     .obtn:hover{background:#3d0c02}
     .admin-card{background:#fff;color:#111;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 4px 10px rgba(0,0,0,.2);overflow:hidden}
     .admin-cat-head{display:flex;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #eee}
@@ -73,6 +64,7 @@
     .publish-box{background:#260701;color:#fff;padding:18px;border-radius:10px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
     .publish-box p{margin:0 0 12px;font-size:.9rem;color:#eee;line-height:1.4}
     .pub-actions{display:flex;gap:10px;flex-wrap:wrap}
+    #back-admin-bar{display:none;background:#ffd60a;color:#111;padding:10px 16px;border-radius:8px;margin-bottom:16px;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem}
   </style>
 </head>
 <body>
@@ -80,33 +72,28 @@
 <div id="lock">
   <h2>EKOS</h2><p>Enter password to access</p>
   <form onsubmit="auth(event)">
-    <div class="pw-wrap">
-      <input type="password" id="pw" placeholder="Password" required autofocus>
-      <button type="button" id="toggle-pw-btn" class="toggle-pw" onclick="togglePassword(this)">Show</button>
-    </div>
+    <input type="password" id="pw" placeholder="Password" required="" autofocus="">
     <button type="submit" id="ubtn">Enter</button>
   </form>
-  <div id="err"></div>
+  <div id="err">Incorrect password.</div>
 </div>
 
 <div id="app">
+  <div id="back-admin-bar">
+    <span>Previewing site changes</span>
+    <button type="button" class="obtn" onclick="returnToAdmin()">Back to Admin</button>
+  </div>
   <div class="top-bar">
     <h1 class="logo">EKOS</h1>
-    <div class="top-actions">
-      <button type="button" id="to-admin-btn" class="cbtn" style="display:none" onclick="goToAdmin()">Back to Admin</button>
-      <button type="button" class="obtn" onclick="logout()">Exit</button>
+    <div class="feedback-badge">
+      <span>If you have any good sites, suggestions, or corrections:</span>
+      <div class="feedback-email-row">
+        <a href="mailto:ekos.929292@gmail.com">ekos.929292@gmail.com</a>
+        <button type="button" class="mini-cbtn" onclick="cp('ekos.929292@gmail.com', this, 'Copy')">Copy</button>
+      </div>
     </div>
   </div>
   <div class="wrap">
-    <div style="margin-bottom:20px;display:flex;justify-content:flex-end">
-      <div class="feedback-badge">
-        <span>If you have any good sites, suggestions, or corrections:</span>
-        <div class="feedback-email-row">
-          <a href="mailto:ekos.929292@gmail.com">ekos.929292@gmail.com</a>
-          <button type="button" class="mini-cbtn" onclick="cp('ekos.929292@gmail.com', this, 'Copy')">Copy</button>
-        </div>
-      </div>
-    </div>
     <div class="tabs">
       <button type="button" class="tbtn active" id="btn-jv" onclick="switchTab('jv')">JV</button>
       <button type="button" class="tbtn" id="btn-etc" onclick="switchTab('etc')">etc</button>
@@ -118,16 +105,14 @@
 <div id="admin">
   <div class="top-bar">
     <h1 class="logo">EKOS ADMIN</h1>
-    <div class="top-actions">
-      <button type="button" class="obtn" onclick="logout()">Exit</button>
-    </div>
+    <button type="button" class="cbtn" onclick="logout()">Exit Admin</button>
   </div>
   <div class="wrap">
     <div class="publish-box">
       <p><strong>How to save changes to GitHub:</strong><br>1. Add or remove sites below.<br>2. Click <b>Copy Updated HTML</b>.<br>3. Paste and commit it into your GitHub <code>index.html</code> file.</p>
       <div class="pub-actions">
         <button type="button" class="bbtn gold" onclick="exportHTML(this)">Copy Updated HTML for GitHub</button>
-        <button type="button" class="bbtn" onclick="goToNormal()">Preview Normal Site</button>
+        <button type="button" class="bbtn" style="background:#4a1207" onclick="previewSite()">Preview Changes</button>
       </div>
     </div>
     <div class="tabs">
@@ -144,305 +129,271 @@
 
 <script id="site-data" type="application/json">
 {
-  "jv": {
-    "General": [
-      { "name": "Example Site", "url": "https://example.com" }
+  "jv": [
+    [
+      "CoursAtlas",
+      [
+        "https://strattera.cyou",
+        "https://apweb.quest",
+        "https://azithromycinc.quest",
+        "https://plastikovie-okna.lol",
+        "https://mjcsupply.com",
+        "https://craterlake.world"
+      ]
+    ],
+    [
+      "ONIX",
+      [
+        "https://onyx.urrutia.us",
+        "https://onyx.windctrl.md",
+        "https://onyx.nutra-it.co.kr",
+        "https://onyx.customiseta.com.br",
+        "https://onyx.portcityit.org",
+        "https://onyx.mozart.ro",
+        "https://onyx.mikifilm.sk",
+        "https://onyx.miniaturas.com.ar",
+        "https://onyx.mhibroker.com"
+      ]
+    ],
+    [
+      "TungTung",
+      [
+        "https://studypractice.b-cdn.net",
+        "https://goattungers.b-cdn.net",
+        "https://study016a069a.s3.amazonaws.com/index.html",
+        "https://study016a069a.s3-external-1.amazonaws.com/index.html",
+        "https://study016a069a.s3.dualstack.us-east-1.amazonaws.com/index.html",
+        "https://s3.amazonaws.com/study016a069a/index.html",
+        "https://s3-external-1.amazonaws.com/study016a069a/index.html",
+        "https://s3.dualstack.us-east-1.amazonaws.com/study016a069a/index.html"
+      ]
+    ],
+    [
+      "allot Soske",
+      [
+        "https://utopia.yo7jyl.ro",
+        "https://boba.magmaproject.net",
+        "https://onyx.yo7jyl.ro",
+        "https://d12esrtqbw0ueh.cloudfront.net",
+        "https://d1yd3j8ypn4f12.cloudfront.net",
+        "https://unpkg.com/browselucide@1.0.5/logo.svg",
+        "https://v3lla.s3.amazonaws.com/index.svg",
+        "https://s3.amazonaws.com/rookclass/index.html",
+        "https://s3.amazonaws.com/deskloft/index.html",
+        "https://tungtung.magmaproject.net",
+        "https://www.msn.com/en-ca/play?bundles=staging",
+        "https://mjcsupply.com"
+      ]
     ]
-  },
-  "etc": {
-    "General": []
-  }
+  ],
+  "etc": []
 }
 </script>
+
 <script>
-  let siteData = JSON.parse(document.getElementById('site-data').textContent);
-  let currentTab = 'jv';
-  let currentAdminTab = 'jv';
-  let isAdminSession = false;
+let SITE_DATA = JSON.parse(document.getElementById("site-data").textContent);
+let currentAdminTab = "jv";
+const list = document.getElementById("list");
 
-  // Exact passwords requested:
-  const adminPassword = "AdMiN";
-  const userPassword = "User";
+function escapeAttr(str){
+  return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 
-  // Lockout settings (3 tries, 1 hour lock):
-  const MAX_TRIES = 3;
-  const LOCK_DURATION_MS = 60 * 60 * 1000; // 1 hour
-  let lockTimer = null;
-
-  function checkLockout() {
-    const lockUntil = parseInt(localStorage.getItem('ekos_lock_until') || '0', 10);
-    const now = Date.now();
-    const pwInput = document.getElementById('pw');
-    const ubtn = document.getElementById('ubtn');
-    const toggleBtn = document.getElementById('toggle-pw-btn');
-    const err = document.getElementById('err');
-
-    if (lockUntil > now) {
-      pwInput.disabled = true;
-      ubtn.disabled = true;
-      toggleBtn.disabled = true;
-      err.style.display = 'block';
-
-      const remainingMs = lockUntil - now;
-      const mins = Math.floor(remainingMs / 60000);
-      const secs = Math.floor((remainingMs % 60000) / 1000);
-      err.textContent = `Too many wrong attempts. Locked for ${mins}m ${secs}s.`;
-
-      if (!lockTimer) {
-        lockTimer = setInterval(checkLockout, 1000);
-      }
-      return true;
-    } else {
-      if (lockTimer) {
-        clearInterval(lockTimer);
-        lockTimer = null;
-      }
-      if (lockUntil > 0) {
-        localStorage.removeItem('ekos_lock_until');
-        localStorage.setItem('ekos_tries', '0');
-        err.style.display = 'none';
-      }
-      pwInput.disabled = false;
-      ubtn.disabled = false;
-      toggleBtn.disabled = false;
-      return false;
-    }
-  }
-
-  // Run check immediately when page loads
-  checkLockout();
-
-  function togglePassword(btn) {
-    const pwInput = document.getElementById('pw');
-    if (pwInput.type === 'password') {
-      pwInput.type = 'text';
-      btn.textContent = 'Hide';
-    } else {
-      pwInput.type = 'password';
-      btn.textContent = 'Show';
-    }
-  }
-
-  function auth(e) {
-    e.preventDefault();
-    if (checkLockout()) return;
-
-    const pw = document.getElementById('pw').value;
-    const err = document.getElementById('err');
-
-    if (pw === adminPassword) {
-      // Reset tries to 0 on success
-      localStorage.setItem('ekos_tries', '0');
-      localStorage.removeItem('ekos_lock_until');
-
-      isAdminSession = true;
-      err.style.display = 'none';
-      document.getElementById('lock').style.display = 'none';
-      document.getElementById('to-admin-btn').style.display = 'inline-block';
-      goToAdmin();
-    } else if (pw === userPassword) {
-      // Reset tries to 0 on success
-      localStorage.setItem('ekos_tries', '0');
-      localStorage.removeItem('ekos_lock_until');
-
-      isAdminSession = false;
-      err.style.display = 'none';
-      document.getElementById('lock').style.display = 'none';
-      document.getElementById('to-admin-btn').style.display = 'none';
-      goToNormal();
-    } else {
-      let tries = parseInt(localStorage.getItem('ekos_tries') || '0', 10) + 1;
-      localStorage.setItem('ekos_tries', tries.toString());
-
-      if (tries >= MAX_TRIES) {
-        localStorage.setItem('ekos_lock_until', (Date.now() + LOCK_DURATION_MS).toString());
-        document.getElementById('pw').value = '';
-        checkLockout();
-      } else {
-        const left = MAX_TRIES - tries;
-        err.style.display = 'block';
-        err.textContent = `Incorrect password. ${left} ${left === 1 ? 'try' : 'tries'} left.`;
-      }
-    }
-  }
-
-  function goToNormal() {
-    document.getElementById('admin').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    document.getElementById('to-admin-btn').style.display = isAdminSession ? 'inline-block' : 'none';
-    renderApp();
-  }
-
-  function goToAdmin() {
-    if (!isAdminSession) return;
-    document.getElementById('app').style.display = 'none';
-    document.getElementById('admin').style.display = 'block';
-    renderAdmin();
-  }
-
-  function logout() {
-    isAdminSession = false;
-    document.getElementById('admin').style.display = 'none';
-    document.getElementById('app').style.display = 'none';
-    document.getElementById('lock').style.display = 'block';
-    const pwInput = document.getElementById('pw');
-    pwInput.value = '';
-    pwInput.type = 'password';
-    document.getElementById('toggle-pw-btn').textContent = 'Show';
-    document.getElementById('err').style.display = 'none';
-    checkLockout();
-  }
-
-  function switchTab(tab) {
-    currentTab = tab;
-    document.getElementById('btn-jv').classList.toggle('active', tab === 'jv');
-    document.getElementById('btn-etc').classList.toggle('active', tab === 'etc');
-    renderApp();
-  }
-
-  function switchAdminTab(tab) {
-    currentAdminTab = tab;
-    document.getElementById('abtn-jv').classList.toggle('active', tab === 'jv');
-    document.getElementById('abtn-etc').classList.toggle('active', tab === 'etc');
-    renderAdmin();
-  }
-
-  function renderApp() {
-    const listEl = document.getElementById('list');
-    const data = siteData[currentTab] || {};
-    let html = '';
-    
-    for (const [catName, links] of Object.entries(data)) {
-      html += `
-        <div class="grp">
-          <button type="button" class="sbtn" onclick="this.classList.toggle('on');this.nextElementSibling.classList.toggle('on')">
-            <span>${catName}</span>
-            <span class="arr">▼</span>
-          </button>
-          <div class="box">
-            ${links.length === 0 ? '<div class="empty-msg">No links here yet.</div>' : links.map(l => `
-              <div class="row">
-                <a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name}</a>
-                <div class="row-actions">
-                  <button type="button" class="cbtn" onclick="cp('${l.url}', this, 'Copy')">Copy</button>
-                  <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="obtn">Open</a>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-    listEl.innerHTML = html;
-  }
-
-  function renderAdmin() {
-    const listEl = document.getElementById('admin-list');
-    const data = siteData[currentAdminTab] || {};
-    let html = '';
-
-    for (const [catName, links] of Object.entries(data)) {
-      html += `
-        <div class="admin-card">
-          <div class="admin-cat-head">
-            <input type="text" class="admin-input" value="${catName}" onchange="renameCategory('${currentAdminTab}', '${catName}', this.value)">
-            <button type="button" class="del-btn" onclick="deleteCategory('${currentAdminTab}', '${catName}')">Delete Category</button>
-          </div>
-          <div>
-            ${links.map((l, idx) => `
-              <div class="row" style="padding: 6px 0;">
-                <input type="text" class="admin-input" value="${l.name}" placeholder="Site Name" onchange="updateLink('${currentAdminTab}', '${catName}', ${idx}, 'name', this.value)">
-                <input type="text" class="admin-input" value="${l.url}" placeholder="URL" onchange="updateLink('${currentAdminTab}', '${catName}', ${idx}, 'url', this.value)">
-                <button type="button" class="del-btn" onclick="removeLink('${currentAdminTab}', '${catName}', ${idx})">X</button>
-              </div>
-            `).join('')}
-          </div>
-          <div class="add-row">
-            <input type="text" id="name-${currentAdminTab}-${catName}" class="admin-input" placeholder="New site name">
-            <input type="text" id="url-${currentAdminTab}-${catName}" class="admin-input" placeholder="https://example.com">
-            <div class="add-row-footer">
-              <span class="hint-text">Add a new link to ${catName}</span>
-              <button type="button" class="add-btn" onclick="addLink('${currentAdminTab}', '${catName}')">+ Add Site</button>
+function renderList(data){
+  list.innerHTML="";
+  data.forEach(([name,urls])=>{
+    const d=document.createElement("div");d.className="grp";
+    const content = urls.length > 0
+      ? `<div class="bulk-bar"><button type="button" class="bbtn gold copy-all">Copy All (${urls.length})</button><button type="button" class="bbtn open-all">Open All</button></div>` +
+        urls.map(u=>`
+          <div class="row">
+            <a href="${escapeAttr(u)}" target="_blank" rel="noopener">${escapeAttr(u)}</a>
+            <div class="row-actions">
+              <a href="${escapeAttr(u)}" target="_blank" rel="noopener" class="obtn">Open</a>
+              <button type="button" class="cbtn">Copy</button>
             </div>
-          </div>
+          </div>`).join("")
+      : `<div class="empty-msg">No active links available here yet.</div>`;
+    d.innerHTML=`<button type="button" class="sbtn"><span>${escapeAttr(name)}</span><span class="arr">▼</span></button><div class="box">${content}</div>`;
+    d.querySelector(".sbtn").onclick=function(){this.classList.toggle("on");this.nextElementSibling.classList.toggle("on")};
+    if(urls.length > 0){
+      const copyAllBtn = d.querySelector(".copy-all");
+      copyAllBtn.onclick = () => cp(urls.join("\n"), copyAllBtn, `Copy All (${urls.length})`);
+      d.querySelector(".open-all").onclick = () => { urls.forEach(u => window.open(u, "_blank", "noopener")); };
+      d.querySelectorAll(".cbtn").forEach((b,i)=>b.onclick=()=>cp(urls[i], b, "Copy"));
+    }
+    list.appendChild(d);
+  });
+}
+
+function switchTab(tab){
+  document.getElementById("btn-jv").classList.toggle("active", tab==="jv");
+  document.getElementById("btn-etc").classList.toggle("active", tab==="etc");
+  renderList(SITE_DATA[tab]);
+}
+
+function switchAdminTab(tab){
+  currentAdminTab = tab;
+  document.getElementById("abtn-jv").classList.toggle("active", tab==="jv");
+  document.getElementById("abtn-etc").classList.toggle("active", tab==="etc");
+  renderAdmin();
+}
+
+function renderAdmin(){
+  const container = document.getElementById("admin-list");
+  container.innerHTML = "";
+  SITE_DATA[currentAdminTab].forEach(([name, urls], catIdx) => {
+    const card = document.createElement("div");
+    card.className = "admin-card";
+    const linksHTML = urls.length > 0
+      ? urls.map((u, urlIdx) => `
+          <div class="row">
+            <a href="${escapeAttr(u)}" target="_blank" rel="noopener">${escapeAttr(u)}</a>
+            <div class="row-actions">
+              <a href="${escapeAttr(u)}" target="_blank" rel="noopener" class="obtn">Open</a>
+              <button type="button" class="del-btn" onclick="removeSite(${catIdx}, ${urlIdx})">Remove</button>
+            </div>
+          </div>`).join("")
+      : `<div class="empty-msg">No sites in this category yet.</div>`;
+    card.innerHTML = `
+      <div class="admin-cat-head">
+        <input type="text" class="admin-input" style="font-weight:700" value="${escapeAttr(name)}" onchange="renameCategory(${catIdx}, this.value)">
+        <button type="button" class="del-btn" onclick="deleteCategory(${catIdx})">Delete</button>
+      </div>
+      ${linksHTML}
+      <div class="add-row">
+        <textarea id="add-url-${catIdx}" class="admin-textarea" placeholder="Paste 1 or multiple links (one per line)&#10;https://example1.com&#10;https://example2.com"></textarea>
+        <div class="add-row-footer">
+          <span class="hint-text">Tip: Paste multiple lines at once</span>
+          <button type="button" class="add-btn" onclick="addSites(${catIdx})">+ Add Link(s)</button>
         </div>
-      `;
-    }
-    listEl.innerHTML = html;
-  }
+      </div>`;
+    container.appendChild(card);
+  });
+}
 
-  function addCategory() {
-    const input = document.getElementById('new-cat-name');
-    const name = input.value.trim();
-    if (!name) return;
-    if (!siteData[currentAdminTab]) siteData[currentAdminTab] = {};
-    if (siteData[currentAdminTab][name]) {
-      alert('Category already exists!');
-      return;
-    }
-    siteData[currentAdminTab][name] = [];
-    input.value = '';
+function addCategory(){
+  const inp = document.getElementById("new-cat-name");
+  const name = inp.value.trim();
+  if(!name) return;
+  SITE_DATA[currentAdminTab].push([name, []]);
+  inp.value = "";
+  renderAdmin();
+}
+
+function renameCategory(catIdx, newName){
+  if(newName.trim()) SITE_DATA[currentAdminTab][catIdx][0] = newName.trim();
+}
+
+function deleteCategory(catIdx){
+  if(confirm(`Delete category "${SITE_DATA[currentAdminTab][catIdx][0]}"?`)){
+    SITE_DATA[currentAdminTab].splice(catIdx, 1);
     renderAdmin();
   }
+}
 
-  function deleteCategory(tab, catName) {
-    if (confirm(`Delete category "${catName}" and all its links?`)) {
-      delete siteData[tab][catName];
-      renderAdmin();
+function addSites(catIdx){
+  const inp = document.getElementById(`add-url-${catIdx}`);
+  const lines = inp.value.split(/[\n\r,\s]+/).map(s => s.trim()).filter(Boolean);
+  if(lines.length === 0) return;
+
+  const existing = SITE_DATA[currentAdminTab][catIdx][1];
+  lines.forEach(raw => {
+    let url = /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
+    if(!existing.some(existingUrl => existingUrl.toLowerCase() === url.toLowerCase())){
+      existing.push(url);
     }
-  }
+  });
+  renderAdmin();
+}
 
-  function renameCategory(tab, oldName, newName) {
-    newName = newName.trim();
-    if (!newName || oldName === newName) return;
-    if (siteData[tab][newName]) {
-      alert('Category name already exists!');
-      renderAdmin();
-      return;
-    }
-    siteData[tab][newName] = siteData[tab][oldName];
-    delete siteData[tab][oldName];
-    renderAdmin();
-  }
+function removeSite(catIdx, urlIdx){
+  SITE_DATA[currentAdminTab][catIdx][1].splice(urlIdx, 1);
+  renderAdmin();
+}
 
-  function addLink(tab, catName) {
-    const nameInput = document.getElementById(`name-${tab}-${catName}`);
-    const urlInput = document.getElementById(`url-${tab}-${catName}`);
-    const name = nameInput.value.trim();
-    let url = urlInput.value.trim();
-    if (!name || !url) {
-      alert('Please enter both name and URL.');
-      return;
-    }
-    if (!url.startsWith('http://') && !url.startsWith('https://')) {
-      url = 'https://' + url;
-    }
-    siteData[tab][catName].push({ name, url });
-    renderAdmin();
-  }
+function previewSite(){
+  document.getElementById("admin").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  document.getElementById("back-admin-bar").style.display = "flex";
+  switchTab("jv");
+}
 
-  function updateLink(tab, catName, idx, field, value) {
-    siteData[tab][catName][idx][field] = value.trim();
-  }
+function returnToAdmin(){
+  document.getElementById("app").style.display = "none";
+  document.getElementById("back-admin-bar").style.display = "none";
+  document.getElementById("admin").style.display = "block";
+}
 
-  function removeLink(tab, catName, idx) {
-    siteData[tab][catName].splice(idx, 1);
-    renderAdmin();
-  }
+function exportHTML(btn){
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelector("#lock").style.display = "";
+  clone.querySelector("#app").style.display = "none";
+  clone.querySelector("#admin").style.display = "none";
+  clone.querySelector("#back-admin-bar").style.display = "none";
+  clone.querySelector("#list").innerHTML = "";
+  clone.querySelector("#admin-list").innerHTML = "";
+  clone.querySelector("#site-data").textContent = "\n" + JSON.stringify(SITE_DATA, null, 2) + "\n";
+  cp("<!DOCTYPE html>\n" + clone.outerHTML, btn, "Copy Updated HTML for GitHub");
+}
 
-  function cp(text, btn, originalText) {
-    navigator.clipboard.writeText(text).then(() => {
-      btn.textContent = 'Copied!';
-      setTimeout(() => btn.textContent = originalText, 2000);
-    });
-  }
+const pw=document.getElementById("pw"),ub=document.getElementById("ubtn"),er=document.getElementById("err");
+let tm;
 
-  function exportHTML(btn) {
-    document.getElementById('site-data').textContent = JSON.stringify(siteData, null, 2);
-    const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    cp(fullHtml, btn, 'Copy Updated HTML for GitHub');
-    alert('Updated HTML copied to clipboard! Paste it into your GitHub index.html file.');
+function openApp(mode){
+  localStorage.removeItem("ek_a");localStorage.removeItem("ek_l");
+  document.getElementById("lock").style.display="none";
+  if(mode === "admin"){
+    document.getElementById("admin").style.display="block";
+    sessionStorage.setItem("ek_ok","admin");
+    switchAdminTab("jv");
+  } else {
+    document.getElementById("app").style.display="block";
+    sessionStorage.setItem("ek_ok","1");
+    switchTab("jv");
   }
+}
+
+function logout(){ sessionStorage.removeItem("ek_ok"); location.reload(); }
+
+function wait(until){
+  pw.disabled=ub.disabled=true;er.style.display="block";
+  const tick=()=>{
+    const r=until-Date.now();
+    if(r<=0){clearInterval(tm);localStorage.removeItem("ek_a");localStorage.removeItem("ek_l");pw.disabled=ub.disabled=false;er.style.display="none";return}
+    er.textContent=`Too many attempts. Try again in ${Math.floor(r/60000)}m ${String(Math.floor(r%60000/1000)).padStart(2,"0")}s.`;
+  };
+  tick();tm=setInterval(tick,1000);
+}
+
+function locked(){
+  const u=+localStorage.getItem("ek_l");
+  if(u&&Date.now()<u){wait(u);return true}
+  if(u){localStorage.removeItem("ek_a");localStorage.removeItem("ek_l")}
+  return false;
+}
+
+function auth(e){
+  e.preventDefault();if(locked())return;
+  const val = pw.value.trim();
+  if(val==="Markleooo")return openApp("user");
+  if(val==="MARKLEO")return openApp("admin");
+  const a=(+localStorage.getItem("ek_a")||0)+1;
+  localStorage.setItem("ek_a",a);pw.value="";
+  if(a>=3){const u=Date.now()+3600000;localStorage.setItem("ek_l",u);wait(u)}
+  else{er.style.display="block";er.textContent=`Incorrect password. ${3-a} attempt${3-a===1?"":"s"} remaining.`}
+}
+
+const savedSession = sessionStorage.getItem("ek_ok");
+if(savedSession==="admin")openApp("admin");
+else if(savedSession==="1")openApp("user");
+else locked();
+
+function cp(text, b, defaultLabel="Copy"){
+  const ok=()=>{b.textContent="Copied!";setTimeout(()=>b.textContent=defaultLabel,1500);};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok);
+  else{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();ok()}
+}
 </script>
-</body>
-</html>
+
+</body></html>
