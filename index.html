@@ -11,58 +11,14 @@
       padding: 25px;
       min-height: 100vh;
       font-family: system-ui, sans-serif;
-      background: #140402;
+      background-color: #140402;
+      background-image: url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: #fff8d6;
-      position: relative;
-      overflow-x: hidden;
     }
-    #bg-swirl{
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-      background: radial-gradient(circle at 30% 20%, #330b04 0%, #140402 78%);
-    }
-    #bg-swirl svg{
-      position: absolute;
-      top: -18%;
-      left: -18%;
-      width: 136%;
-      height: 136%;
-      animation: swirlDrift 17s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-    .wave-a{
-      animation: flowA 11s ease-in-out infinite alternate;
-      transform-origin: 40% 60%;
-    }
-    .wave-b{
-      animation: flowB 14s ease-in-out infinite alternate;
-      transform-origin: 65% 35%;
-    }
-    .wave-c{
-      animation: flowC 19s ease-in-out infinite alternate;
-      transform-origin: 50% 50%;
-    }
-    @keyframes swirlDrift{
-      0%   { transform: translate3d(-3%, -2%, 0) scale(1.05) rotate(-1.5deg); }
-      50%  { transform: translate3d(2.5%, 2%, 0) scale(1.11) rotate(2deg); }
-      100% { transform: translate3d(-1.5%, 3%, 0) scale(1.06) rotate(-2.5deg); }
-    }
-    @keyframes flowA{
-      0%   { transform: translate3d(-28px, 16px, 0) scale(1.02) rotate(-1deg); }
-      100% { transform: translate3d(32px, -22px, 0) scale(1.08) rotate(1.8deg); }
-    }
-    @keyframes flowB{
-      0%   { transform: translate3d(24px, -18px, 0) scale(1.07) rotate(1.5deg); }
-      100% { transform: translate3d(-30px, 24px, 0) scale(1.01) rotate(-1.6deg); }
-    }
-    @keyframes flowC{
-      0%   { transform: translate3d(-18px, -24px, 0) scale(1.04) rotate(0.8deg); }
-      100% { transform: translate3d(26px, 20px, 0) scale(1.09) rotate(-1.4deg); }
-    }
-    #lock{max-width:400px;margin:80px auto;background:rgba(66,14,4,0.95);backdrop-filter:blur(8px);color:#fff8d6;padding:30px;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.6);border:1.5px solid #8a2812;text-align:center}
+    #lock{max-width:400px;margin:80px auto;background:rgba(66,14,4,0.95);color:#fff8d6;padding:30px;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.6);border:1.5px solid #8a2812;text-align:center}
     #lock h2{margin:0 0 10px;font-size:1.8rem;letter-spacing:2px;font-weight:900;color:#fff8d6}
     #lock p{margin:0 0 20px;font-size:.95rem;color:#f5e5a6}
     #pw{width:100%;padding:12px;border-radius:8px;border:1px solid #cca800;background:#fff8d6;color:#1a0802;font-size:1rem;margin-bottom:12px}
@@ -73,7 +29,7 @@
     #app,#admin{display:none}
     .top-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:25px;flex-wrap:wrap}
     .logo{font-size:2rem;font-weight:900;letter-spacing:2px;margin:0;color:#fff8d6;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-    .feedback-badge{background:rgba(66,14,4,0.94);backdrop-filter:blur(6px);color:#fff8d6;padding:8px 12px;border-radius:8px;font-size:.75rem;line-height:1.35;box-shadow:0 4px 12px rgba(0,0,0,.45);max-width:250px;border:1px solid #8a2812}
+    .feedback-badge{background:rgba(66,14,4,0.94);color:#fff8d6;padding:8px 12px;border-radius:8px;font-size:.75rem;line-height:1.35;box-shadow:0 4px 12px rgba(0,0,0,.45);max-width:250px;border:1px solid #8a2812}
     .feedback-email-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
     .feedback-badge a{color:#ffd60a;font-weight:700;text-decoration:none;word-break:break-all}
     .feedback-badge a:hover{text-decoration:underline}
@@ -87,25 +43,25 @@
     .sbtn{width:100%;background:rgba(69,14,4,0.96);color:#fff8d6;border:1.5px solid #8a2812;padding:16px 24px;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:background .2s, border-color .2s}
     .sbtn:hover{background:#5c1406;border-color:#b3381b}
     .sbtn.on{border-radius:10px 10px 0 0;border-bottom-color:#cca800}
-    .sbtn.on .arr{transform:rotate(180deg)}
-    .arr{transition:transform .2s;color:#ffd60a}
+    .sbtn.on .arr{transform:rotate(60deg)}
+    .arr{display:inline-block;transition:transform .2s;color:#ffd60a}
     .box{display:none;background:#fff6cc;padding:15px 20px;border-radius:0 0 10px 10px;box-shadow:0 6px 14px rgba(0,0,0,.4);color:#1a0802;border:1.5px solid #8a2812;border-top:none}
     .box.on{display:block}
     .bulk-bar{display:flex;gap:10px;padding-bottom:12px;margin-bottom:8px;border-bottom:2px solid #e6d58a}
-    .bbtn{flex:1;background:#450e04;color:#fff8d6;border:1px solid #7a2210;padding:9px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer}
+    .bbtn{flex:1;background:#450e04;color:#ffd60a;border:1px solid #8a2812;padding:9px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer}
     .bbtn:hover{background:#5c1406}
     .bbtn.gold{background:#ffd60a;color:#111;border:1px solid #cca800}
     .bbtn.gold:hover{background:#ffe03d}
     .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e6d58a;gap:10px}
     .row:last-child{border-bottom:none}
-    .row a{color:#004494;text-decoration:none;font-weight:600;word-break:break-all}
-    .row a:hover{text-decoration:underline}
+    .row > a{color:#004494;text-decoration:none;font-weight:600;word-break:break-all}
+    .row > a:hover{text-decoration:underline}
     .row-actions{display:flex;gap:6px;flex-shrink:0}
     .empty-msg{color:#6b5b26;font-style:italic;font-size:.95rem;padding:4px 0}
     .cbtn{background:#ffd60a;color:#111;border:1px solid #cca800;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
     .cbtn:hover{background:#ffe03d}
-    .obtn{background:#450e04;color:#fff8d6;border:1px solid #7a2210;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
-    .obtn:hover{background:#5c1406}
+    .obtn, .row a.obtn{background:#450e04;color:#ffd60a;border:1px solid #8a2812;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+    .obtn:hover, .row a.obtn:hover{background:#5c1406;color:#fff8d6;text-decoration:none}
     .admin-card{background:#fff6cc;color:#1a0802;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 6px 14px rgba(0,0,0,.4);border:1.5px solid #8a2812;overflow:hidden}
     .admin-cat-head{display:flex;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #e6d58a}
     .admin-input{flex:1;min-width:0;width:100%;padding:8px 10px;border:1px solid #cbb660;background:#fffbe6;color:#1a0802;border-radius:6px;font-size:.95rem;font-family:inherit}
@@ -122,65 +78,6 @@
   </style>
 </head>
 <body>
-
-<div id="bg-swirl" aria-hidden="true">
-  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://w3.org">
-    <defs>
-      <linearGradient id="g-base" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#140402"/>
-        <stop offset="50%" stop-color="#220703"/>
-        <stop offset="100%" stop-color="#170402"/>
-      </linearGradient>
-      <linearGradient id="g-band1" x1="0%" y1="0%" x2="100%" y2="60%">
-        <stop offset="0%" stop-color="#1c0502"/>
-        <stop offset="50%" stop-color="#330b04"/>
-        <stop offset="100%" stop-color="#1f0602"/>
-      </linearGradient>
-      <linearGradient id="g-band2" x1="100%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#3b0e05"/>
-        <stop offset="50%" stop-color="#240703"/>
-        <stop offset="100%" stop-color="#421006"/>
-      </linearGradient>
-      <linearGradient id="g-band3" x1="0%" y1="100%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#1a0502"/>
-        <stop offset="45%" stop-color="#3f0f05"/>
-        <stop offset="100%" stop-color="#260803"/>
-      </linearGradient>
-      <linearGradient id="g-band4" x1="20%" y1="0%" x2="80%" y2="100%">
-        <stop offset="0%" stop-color="#471206"/>
-        <stop offset="55%" stop-color="#2b0903"/>
-        <stop offset="100%" stop-color="#180402"/>
-      </linearGradient>
-      <linearGradient id="g-band5" x1="0%" y1="50%" x2="100%" y2="50%">
-        <stop offset="0%" stop-color="#210602"/>
-        <stop offset="50%" stop-color="#3a0d05"/>
-        <stop offset="100%" stop-color="#1b0502"/>
-      </linearGradient>
-    </defs>
-
-    <rect width="1440" height="900" fill="url(#g-base)"/>
-
-    <g class="wave-a">
-      <path d="M-160,150 C140,10 330,370 630,240 C930,110 1120,-90 1600,110 L1600,1020 L-160,1020 Z" fill="url(#g-band1)"/>
-      <path d="M-160,260 C180,100 350,460 660,320 C970,180 1150,-10 1600,200 L1600,1020 L-160,1020 Z" fill="url(#g-band2)"/>
-      <path d="M-160,370 C210,200 370,550 690,410 C1010,270 1180,80 1600,310 L1600,1020 L-160,1020 Z" fill="url(#g-band1)"/>
-    </g>
-
-    <g class="wave-b">
-      <path d="M-160,470 C240,300 390,640 720,490 C1050,340 1210,180 1600,410 L1600,1020 L-160,1020 Z" fill="url(#g-band3)"/>
-      <path d="M-160,560 C270,390 420,720 750,570 C1080,420 1240,270 1600,500 L1600,1020 L-160,1020 Z" fill="url(#g-band4)"/>
-      <path d="M-160,650 C300,480 450,800 780,645 C1110,490 1270,350 1600,590 L1600,1020 L-160,1020 Z" fill="url(#g-band2)"/>
-    </g>
-
-    <g class="wave-c">
-      <path d="M-160,735 C330,575 480,875 820,720 C1160,565 1300,445 1600,680 L1600,1020 L-160,1020 Z" fill="url(#g-band5)"/>
-      <path d="M-160,815 C360,665 510,940 850,795 C1190,650 1330,535 1600,770 L1600,1020 L-160,1020 Z" fill="url(#g-band3)"/>
-      <path d="M-160,-80 L760,-80 C570,115 360,175 130,85 C-15,30 -75,75 -160,115 Z" fill="url(#g-band4)" opacity="0.85"/>
-      <path d="M-160,-80 L560,-80 C410,75 240,120 65,45 C-40,5 -85,40 -160,75 Z" fill="url(#g-band1)" opacity="0.9"/>
-    </g>
-  </svg>
-</div>
-
 <div id="lock" style="">
   <h2>EKOS</h2><p>Enter password to access</p>
   <form onsubmit="auth(event)">
@@ -224,7 +121,7 @@
       <p><strong>How to save changes to GitHub:</strong><br>1. Add or remove sites below.<br>2. Click <b>Copy Updated HTML</b>.<br>3. Paste and commit it into your GitHub <code>index.html</code> file.</p>
       <div class="pub-actions">
         <button type="button" class="bbtn gold" onclick="exportHTML(this)">Copy Updated HTML for GitHub</button>
-        <button type="button" class="bbtn" style="background:#5c1406" onclick="previewSite()">Preview Changes</button>
+        <button type="button" class="bbtn" onclick="previewSite()">Preview Changes</button>
       </div>
     </div>
     <div class="tabs">
@@ -238,7 +135,6 @@
     <div id="admin-list"></div>
   </div>
 </div>
-
 <script id="site-data" type="application/json">
 {
   "jv": [
@@ -305,7 +201,6 @@
   "etc": []
 }
 </script>
-
 <script>
 let SITE_DATA = JSON.parse(document.getElementById("site-data").textContent);
 let currentAdminTab = "jv";
