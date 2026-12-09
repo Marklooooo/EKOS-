@@ -11,7 +11,7 @@
       padding: 25px;
       min-height: 100vh;
       font-family: system-ui, sans-serif;
-      background: #0d0301;
+      background: #0b0201;
       color: #fff;
       position: relative;
       overflow-x: hidden;
@@ -22,37 +22,45 @@
       z-index: -1;
       overflow: hidden;
       pointer-events: none;
-      background: #0d0301;
+      background: radial-gradient(circle at 30% 20%, #240702 0%, #0b0201 75%);
     }
     #bg-swirl svg{
       position: absolute;
-      top: -15%;
-      left: -15%;
-      width: 130%;
-      height: 130%;
-      animation: swirlDrift 38s ease-in-out infinite alternate;
+      top: -18%;
+      left: -18%;
+      width: 136%;
+      height: 136%;
+      animation: swirlDrift 17s ease-in-out infinite alternate;
       will-change: transform;
     }
-    .wave-layer-1{
-      animation: wavePulse 26s ease-in-out infinite alternate;
-      transform-origin: center;
+    .wave-a{
+      animation: flowA 11s ease-in-out infinite alternate;
+      transform-origin: 40% 60%;
     }
-    .wave-layer-2{
-      animation: waveShift 32s ease-in-out infinite alternate;
-      transform-origin: center;
+    .wave-b{
+      animation: flowB 14s ease-in-out infinite alternate;
+      transform-origin: 65% 35%;
+    }
+    .wave-c{
+      animation: flowC 19s ease-in-out infinite alternate;
+      transform-origin: 50% 50%;
     }
     @keyframes swirlDrift{
-      0%   { transform: translate3d(-2%, -2%, 0) scale(1.04) rotate(0deg); }
-      50%  { transform: translate3d(2%, 1.5%, 0) scale(1.09) rotate(2deg); }
-      100% { transform: translate3d(-1%, 2.5%, 0) scale(1.05) rotate(-1.5deg); }
+      0%   { transform: translate3d(-3%, -2%, 0) scale(1.05) rotate(-1.5deg); }
+      50%  { transform: translate3d(2.5%, 2%, 0) scale(1.11) rotate(2deg); }
+      100% { transform: translate3d(-1.5%, 3%, 0) scale(1.06) rotate(-2.5deg); }
     }
-    @keyframes wavePulse{
-      0%   { transform: scale(1) translate(0, 0); }
-      100% { transform: scale(1.06) translate(-18px, 14px); }
+    @keyframes flowA{
+      0%   { transform: translate3d(-28px, 16px, 0) scale(1.02) rotate(-1deg); }
+      100% { transform: translate3d(32px, -22px, 0) scale(1.08) rotate(1.8deg); }
     }
-    @keyframes waveShift{
-      0%   { transform: translate(0, 0) rotate(0deg); }
-      100% { transform: translate(20px, -16px) rotate(-2deg); }
+    @keyframes flowB{
+      0%   { transform: translate3d(24px, -18px, 0) scale(1.07) rotate(1.5deg); }
+      100% { transform: translate3d(-30px, 24px, 0) scale(1.01) rotate(-1.6deg); }
+    }
+    @keyframes flowC{
+      0%   { transform: translate3d(-18px, -24px, 0) scale(1.04) rotate(0.8deg); }
+      100% { transform: translate3d(26px, 20px, 0) scale(1.09) rotate(-1.4deg); }
     }
     #lock{max-width:400px;margin:80px auto;background:rgba(38,7,1,0.92);backdrop-filter:blur(8px);color:#fff;padding:30px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.55);border:1px solid #4a1207;text-align:center}
     #lock h2{margin:0 0 10px;font-size:1.8rem;letter-spacing:2px;font-weight:900}
@@ -111,24 +119,59 @@
 <body>
 <div id="bg-swirl" aria-hidden="true">
   <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://w3.org">
-    <rect width="1440" height="900" fill="#0d0301"/>
-    <g class="wave-layer-1">
-      <path d="M-120,180 C160,30 340,390 640,260 C940,130 1120,-80 1560,120 L1560,980 L-120,980 Z" fill="#1c0602"/>
-      <path d="M-120,270 C190,110 350,470 660,330 C970,190 1140,-10 1560,210 L1560,980 L-120,980 Z" fill="#2d0903"/>
-      <path d="M-120,360 C210,190 360,540 680,400 C1000,260 1160,70 1560,300 L1560,980 L-120,980 Z" fill="#170503"/>
-      <path d="M-120,450 C240,280 380,620 710,470 C1040,320 1190,160 1560,390 L1560,980 L-120,980 Z" fill="#421206"/>
-      <path d="M-120,520 C260,350 400,680 730,530 C1060,380 1210,230 1560,460 L1560,980 L-120,980 Z" fill="#220702"/>
+    <defs>
+      <linearGradient id="g-base" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0b0201"/>
+        <stop offset="50%" stop-color="#180402"/>
+        <stop offset="100%" stop-color="#0d0301"/>
+      </linearGradient>
+      <linearGradient id="g-band1" x1="0%" y1="0%" x2="100%" y2="60%">
+        <stop offset="0%" stop-color="#140301"/>
+        <stop offset="50%" stop-color="#270803"/>
+        <stop offset="100%" stop-color="#170402"/>
+      </linearGradient>
+      <linearGradient id="g-band2" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#2e0a04"/>
+        <stop offset="50%" stop-color="#1b0502"/>
+        <stop offset="100%" stop-color="#350c04"/>
+      </linearGradient>
+      <linearGradient id="g-band3" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#120301"/>
+        <stop offset="45%" stop-color="#330b04"/>
+        <stop offset="100%" stop-color="#1d0502"/>
+      </linearGradient>
+      <linearGradient id="g-band4" x1="20%" y1="0%" x2="80%" y2="100%">
+        <stop offset="0%" stop-color="#3b0e05"/>
+        <stop offset="55%" stop-color="#220602"/>
+        <stop offset="100%" stop-color="#100301"/>
+      </linearGradient>
+      <linearGradient id="g-band5" x1="0%" y1="50%" x2="100%" y2="50%">
+        <stop offset="0%" stop-color="#190402"/>
+        <stop offset="50%" stop-color="#2f0a04"/>
+        <stop offset="100%" stop-color="#130301"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="1440" height="900" fill="url(#g-base)"/>
+
+    <g class="wave-a">
+      <path d="M-160,150 C140,10 330,370 630,240 C930,110 1120,-90 1600,110 L1600,1020 L-160,1020 Z" fill="url(#g-band1)"/>
+      <path d="M-160,260 C180,100 350,460 660,320 C970,180 1150,-10 1600,200 L1600,1020 L-160,1020 Z" fill="url(#g-band2)"/>
+      <path d="M-160,370 C210,200 370,550 690,410 C1010,270 1180,80 1600,310 L1600,1020 L-160,1020 Z" fill="url(#g-band1)"/>
     </g>
-    <g class="wave-layer-2">
-      <path d="M-120,610 C280,440 430,760 760,600 C1090,440 1240,310 1560,550 L1560,980 L-120,980 Z" fill="#591c08"/>
-      <path d="M-120,665 C300,495 450,810 780,650 C1110,490 1260,365 1560,605 L1560,980 L-120,980 Z" fill="#140402"/>
-      <path d="M-120,735 C320,575 470,870 810,715 C1150,560 1290,445 1560,680 L1560,980 L-120,980 Z" fill="#381005"/>
-      <path d="M-120,805 C350,655 500,920 840,775 C1180,630 1320,520 1560,755 L1560,980 L-120,980 Z" fill="#6e290a" opacity="0.55"/>
-      <path d="M-120,845 C370,700 520,955 860,815 C1200,675 1340,565 1560,800 L1560,980 L-120,980 Z" fill="#0f0301"/>
+
+    <g class="wave-b">
+      <path d="M-160,470 C240,300 390,640 720,490 C1050,340 1210,180 1600,410 L1600,1020 L-160,1020 Z" fill="url(#g-band3)"/>
+      <path d="M-160,560 C270,390 420,720 750,570 C1080,420 1240,270 1600,500 L1600,1020 L-160,1020 Z" fill="url(#g-band4)"/>
+      <path d="M-160,650 C300,480 450,800 780,645 C1110,490 1270,350 1600,590 L1600,1020 L-160,1020 Z" fill="url(#g-band2)"/>
     </g>
-    <path d="M-120,-60 L720,-60 C540,120 340,180 120,90 C-20,35 -70,80 -120,115 Z" fill="#380e04" opacity="0.8"/>
-    <path d="M-120,-60 L580,-60 C430,85 260,130 80,55 C-30,10 -75,45 -120,75 Z" fill="#541a07" opacity="0.65"/>
-    <path d="M-120,-60 L420,-60 C300,50 175,85 35,25 C-40,-5 -80,15 -120,40 Z" fill="#180502"/>
+
+    <g class="wave-c">
+      <path d="M-160,735 C330,575 480,875 820,720 C1160,565 1300,445 1600,680 L1600,1020 L-160,1020 Z" fill="url(#g-band5)"/>
+      <path d="M-160,815 C360,665 510,940 850,795 C1190,650 1330,535 1600,770 L1600,1020 L-160,1020 Z" fill="url(#g-band3)"/>
+      <path d="M-160,-80 L760,-80 C570,115 360,175 130,85 C-15,30 -75,75 -160,115 Z" fill="url(#g-band4)" opacity="0.85"/>
+      <path d="M-160,-80 L560,-80 C410,75 240,120 65,45 C-40,5 -85,40 -160,75 Z" fill="url(#g-band1)" opacity="0.9"/>
+    </g>
   </svg>
 </div>
 
