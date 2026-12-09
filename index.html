@@ -11,8 +11,8 @@
       padding: 25px;
       min-height: 100vh;
       font-family: system-ui, sans-serif;
-      background: #0b0201;
-      color: #fff;
+      background: #140402;
+      color: #fff8d6;
       position: relative;
       overflow-x: hidden;
     }
@@ -22,7 +22,7 @@
       z-index: -1;
       overflow: hidden;
       pointer-events: none;
-      background: radial-gradient(circle at 30% 20%, #240702 0%, #0b0201 75%);
+      background: radial-gradient(circle at 30% 20%, #330b04 0%, #140402 78%);
     }
     #bg-swirl svg{
       position: absolute;
@@ -62,93 +62,99 @@
       0%   { transform: translate3d(-18px, -24px, 0) scale(1.04) rotate(0.8deg); }
       100% { transform: translate3d(26px, 20px, 0) scale(1.09) rotate(-1.4deg); }
     }
-    #lock{max-width:400px;margin:80px auto;background:rgba(38,7,1,0.92);backdrop-filter:blur(8px);color:#fff;padding:30px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.55);border:1px solid #4a1207;text-align:center}
-    #lock h2{margin:0 0 10px;font-size:1.8rem;letter-spacing:2px;font-weight:900}
-    #lock p{margin:0 0 20px;font-size:.95rem;color:#ddd}
-    #pw{width:100%;padding:12px;border-radius:8px;border:1px solid #555;font-size:1rem;margin-bottom:12px}
+    #lock{max-width:400px;margin:80px auto;background:rgba(66,14,4,0.95);backdrop-filter:blur(8px);color:#fff8d6;padding:30px;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.6);border:1.5px solid #8a2812;text-align:center}
+    #lock h2{margin:0 0 10px;font-size:1.8rem;letter-spacing:2px;font-weight:900;color:#fff8d6}
+    #lock p{margin:0 0 20px;font-size:.95rem;color:#f5e5a6}
+    #pw{width:100%;padding:12px;border-radius:8px;border:1px solid #cca800;background:#fff8d6;color:#1a0802;font-size:1rem;margin-bottom:12px}
     #ubtn{width:100%;background:#ffd60a;color:#111;border:1px solid #cca800;padding:12px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer}
+    #ubtn:hover{background:#ffe03d}
     #ubtn:disabled,#pw:disabled{opacity:.6;cursor:not-allowed}
-    #err{color:#ff6b6b;font-size:.9rem;font-weight:600;margin-top:12px;display:none}
+    #err{color:#ff7b7b;font-size:.9rem;font-weight:600;margin-top:12px;display:none}
     #app,#admin{display:none}
     .top-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:25px;flex-wrap:wrap}
-    .logo{font-size:2rem;font-weight:900;letter-spacing:2px;margin:0;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-    .feedback-badge{background:rgba(38,7,1,0.9);backdrop-filter:blur(6px);color:#fff;padding:8px 12px;border-radius:8px;font-size:.75rem;line-height:1.35;box-shadow:0 3px 8px rgba(0,0,0,.35);max-width:250px;border:1px solid #4a1207}
+    .logo{font-size:2rem;font-weight:900;letter-spacing:2px;margin:0;color:#fff8d6;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+    .feedback-badge{background:rgba(66,14,4,0.94);backdrop-filter:blur(6px);color:#fff8d6;padding:8px 12px;border-radius:8px;font-size:.75rem;line-height:1.35;box-shadow:0 4px 12px rgba(0,0,0,.45);max-width:250px;border:1px solid #8a2812}
     .feedback-email-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
     .feedback-badge a{color:#ffd60a;font-weight:700;text-decoration:none;word-break:break-all}
     .feedback-badge a:hover{text-decoration:underline}
     .mini-cbtn{background:#ffd60a;color:#111;border:1px solid #cca800;padding:2px 8px;border-radius:5px;font-size:.7rem;font-weight:700;cursor:pointer;white-space:nowrap}
     .wrap{max-width:600px;margin:0 auto}
     .tabs{display:flex;gap:12px;margin-bottom:25px}
-    .tbtn{flex:1;background:rgba(38,7,1,0.92);color:#fff;border:2px solid #3d0c02;padding:14px;border-radius:10px;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all .2s}
-    .tbtn:hover{background:#3d0c02}
-    .tbtn.active{background:#ffd60a;color:#111;border-color:#cca800}
+    .tbtn{flex:1;background:rgba(69,14,4,0.95);color:#fff8d6;border:2px solid #8a2812;padding:14px;border-radius:10px;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+    .tbtn:hover{background:#5c1406;border-color:#b3381b}
+    .tbtn.active{background:#ffd60a;color:#111;border-color:#ffe45e}
     .grp{margin-bottom:15px}
-    .sbtn{width:100%;background:rgba(38,7,1,0.94);color:#fff;border:1px solid #3d0c02;padding:16px 24px;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-    .sbtn:hover{background:#3d0c02}
-    .sbtn.on{border-radius:10px 10px 0 0}
+    .sbtn{width:100%;background:rgba(69,14,4,0.96);color:#fff8d6;border:1.5px solid #8a2812;padding:16px 24px;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:background .2s, border-color .2s}
+    .sbtn:hover{background:#5c1406;border-color:#b3381b}
+    .sbtn.on{border-radius:10px 10px 0 0;border-bottom-color:#cca800}
     .sbtn.on .arr{transform:rotate(180deg)}
-    .arr{transition:transform .2s}
-    .box{display:none;background:#fff;padding:15px 20px;border-radius:0 0 10px 10px;box-shadow:0 4px 10px rgba(0,0,0,.3);color:#111}
+    .arr{transition:transform .2s;color:#ffd60a}
+    .box{display:none;background:#fff6cc;padding:15px 20px;border-radius:0 0 10px 10px;box-shadow:0 6px 14px rgba(0,0,0,.4);color:#1a0802;border:1.5px solid #8a2812;border-top:none}
     .box.on{display:block}
-    .bulk-bar{display:flex;gap:10px;padding-bottom:12px;margin-bottom:8px;border-bottom:2px solid #eee}
-    .bbtn{flex:1;background:#260701;color:#fff;border:none;padding:9px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer}
+    .bulk-bar{display:flex;gap:10px;padding-bottom:12px;margin-bottom:8px;border-bottom:2px solid #e6d58a}
+    .bbtn{flex:1;background:#450e04;color:#fff8d6;border:1px solid #7a2210;padding:9px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer}
+    .bbtn:hover{background:#5c1406}
     .bbtn.gold{background:#ffd60a;color:#111;border:1px solid #cca800}
-    .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;gap:10px}
+    .bbtn.gold:hover{background:#ffe03d}
+    .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e6d58a;gap:10px}
     .row:last-child{border-bottom:none}
-    .row a{color:#0056b3;text-decoration:none;font-weight:600;word-break:break-all}
+    .row a{color:#004494;text-decoration:none;font-weight:600;word-break:break-all}
+    .row a:hover{text-decoration:underline}
     .row-actions{display:flex;gap:6px;flex-shrink:0}
-    .empty-msg{color:#666;font-style:italic;font-size:.95rem;padding:4px 0}
+    .empty-msg{color:#6b5b26;font-style:italic;font-size:.95rem;padding:4px 0}
     .cbtn{background:#ffd60a;color:#111;border:1px solid #cca800;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
-    .obtn{background:#260701;color:#fff;border:1px solid #260701;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
-    .obtn:hover{background:#3d0c02}
-    .admin-card{background:#fff;color:#111;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 4px 10px rgba(0,0,0,.3);overflow:hidden}
-    .admin-cat-head{display:flex;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #eee}
-    .admin-input{flex:1;min-width:0;width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:6px;font-size:.95rem;font-family:inherit}
-    .admin-textarea{width:100%;padding:8px 10px;border:1px solid #ccc;border-radius:6px;font-size:.9rem;font-family:inherit;resize:vertical;min-height:68px}
-    .del-btn{background:#d90429;color:#fff;border:none;padding:8px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
-    .add-btn{background:#2b9348;color:#fff;border:none;padding:8px 14px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
-    .add-row{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed #ddd}
+    .cbtn:hover{background:#ffe03d}
+    .obtn{background:#450e04;color:#fff8d6;border:1px solid #7a2210;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+    .obtn:hover{background:#5c1406}
+    .admin-card{background:#fff6cc;color:#1a0802;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 6px 14px rgba(0,0,0,.4);border:1.5px solid #8a2812;overflow:hidden}
+    .admin-cat-head{display:flex;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #e6d58a}
+    .admin-input{flex:1;min-width:0;width:100%;padding:8px 10px;border:1px solid #cbb660;background:#fffbe6;color:#1a0802;border-radius:6px;font-size:.95rem;font-family:inherit}
+    .admin-textarea{width:100%;padding:8px 10px;border:1px solid #cbb660;background:#fffbe6;color:#1a0802;border-radius:6px;font-size:.9rem;font-family:inherit;resize:vertical;min-height:68px}
+    .del-btn{background:#d90429;color:#fff8d6;border:none;padding:8px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+    .add-btn{background:#2b9348;color:#fff8d6;border:none;padding:8px 14px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+    .add-row{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed #cbb660}
     .add-row-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .hint-text{font-size:.78rem;color:#666}
-    .publish-box{background:rgba(38,7,1,0.94);color:#fff;padding:18px;border-radius:10px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.35);border:1px solid #4a1207}
-    .publish-box p{margin:0 0 12px;font-size:.9rem;color:#eee;line-height:1.4}
+    .hint-text{font-size:.78rem;color:#6b5b26}
+    .publish-box{background:rgba(66,14,4,0.95);color:#fff8d6;padding:18px;border-radius:10px;margin-bottom:20px;box-shadow:0 6px 14px rgba(0,0,0,.45);border:1.5px solid #8a2812}
+    .publish-box p{margin:0 0 12px;font-size:.9rem;color:#f5e5a6;line-height:1.4}
     .pub-actions{display:flex;gap:10px;flex-wrap:wrap}
     #back-admin-bar{display:none;background:#ffd60a;color:#111;padding:10px 16px;border-radius:8px;margin-bottom:16px;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem}
   </style>
 </head>
 <body>
+
 <div id="bg-swirl" aria-hidden="true">
   <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://w3.org">
     <defs>
       <linearGradient id="g-base" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#0b0201"/>
-        <stop offset="50%" stop-color="#180402"/>
-        <stop offset="100%" stop-color="#0d0301"/>
-      </linearGradient>
-      <linearGradient id="g-band1" x1="0%" y1="0%" x2="100%" y2="60%">
-        <stop offset="0%" stop-color="#140301"/>
-        <stop offset="50%" stop-color="#270803"/>
+        <stop offset="0%" stop-color="#140402"/>
+        <stop offset="50%" stop-color="#220703"/>
         <stop offset="100%" stop-color="#170402"/>
       </linearGradient>
+      <linearGradient id="g-band1" x1="0%" y1="0%" x2="100%" y2="60%">
+        <stop offset="0%" stop-color="#1c0502"/>
+        <stop offset="50%" stop-color="#330b04"/>
+        <stop offset="100%" stop-color="#1f0602"/>
+      </linearGradient>
       <linearGradient id="g-band2" x1="100%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#2e0a04"/>
-        <stop offset="50%" stop-color="#1b0502"/>
-        <stop offset="100%" stop-color="#350c04"/>
+        <stop offset="0%" stop-color="#3b0e05"/>
+        <stop offset="50%" stop-color="#240703"/>
+        <stop offset="100%" stop-color="#421006"/>
       </linearGradient>
       <linearGradient id="g-band3" x1="0%" y1="100%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#120301"/>
-        <stop offset="45%" stop-color="#330b04"/>
-        <stop offset="100%" stop-color="#1d0502"/>
+        <stop offset="0%" stop-color="#1a0502"/>
+        <stop offset="45%" stop-color="#3f0f05"/>
+        <stop offset="100%" stop-color="#260803"/>
       </linearGradient>
       <linearGradient id="g-band4" x1="20%" y1="0%" x2="80%" y2="100%">
-        <stop offset="0%" stop-color="#3b0e05"/>
-        <stop offset="55%" stop-color="#220602"/>
-        <stop offset="100%" stop-color="#100301"/>
+        <stop offset="0%" stop-color="#471206"/>
+        <stop offset="55%" stop-color="#2b0903"/>
+        <stop offset="100%" stop-color="#180402"/>
       </linearGradient>
       <linearGradient id="g-band5" x1="0%" y1="50%" x2="100%" y2="50%">
-        <stop offset="0%" stop-color="#190402"/>
-        <stop offset="50%" stop-color="#2f0a04"/>
-        <stop offset="100%" stop-color="#130301"/>
+        <stop offset="0%" stop-color="#210602"/>
+        <stop offset="50%" stop-color="#3a0d05"/>
+        <stop offset="100%" stop-color="#1b0502"/>
       </linearGradient>
     </defs>
 
@@ -218,7 +224,7 @@
       <p><strong>How to save changes to GitHub:</strong><br>1. Add or remove sites below.<br>2. Click <b>Copy Updated HTML</b>.<br>3. Paste and commit it into your GitHub <code>index.html</code> file.</p>
       <div class="pub-actions">
         <button type="button" class="bbtn gold" onclick="exportHTML(this)">Copy Updated HTML for GitHub</button>
-        <button type="button" class="bbtn" style="background:#4a1207" onclick="previewSite()">Preview Changes</button>
+        <button type="button" class="bbtn" style="background:#5c1406" onclick="previewSite()">Preview Changes</button>
       </div>
     </div>
     <div class="tabs">
@@ -232,6 +238,7 @@
     <div id="admin-list"></div>
   </div>
 </div>
+
 <script id="site-data" type="application/json">
 {
   "jv": [
@@ -298,6 +305,7 @@
   "etc": []
 }
 </script>
+
 <script>
 let SITE_DATA = JSON.parse(document.getElementById("site-data").textContent);
 let currentAdminTab = "jv";
