@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EKOS</title>
@@ -81,17 +80,17 @@
   </style>
 </head>
 <body>
-<div id="lock">
+<div id="lock" style="">
   <h2>EKOS</h2><p>Enter password to access</p>
   <form onsubmit="auth(event)">
-    <input type="password" id="pw" placeholder="Password" required autofocus>
+    <input type="password" id="pw" placeholder="Password" required="" autofocus="">
     <button type="submit" id="ubtn">Enter</button>
   </form>
   <div id="err">Incorrect password.</div>
 </div>
 
-<div id="app">
-  <div id="back-admin-bar">
+<div id="app" style="display: none;">
+  <div id="back-admin-bar" style="display: none;">
     <span id="preview-label">Previewing site changes</span>
     <button type="button" class="obtn" onclick="returnToAdmin()">Back to Admin</button>
   </div>
@@ -114,7 +113,7 @@
   </div>
 </div>
 
-<div id="admin">
+<div id="admin" style="display: none;">
   <div class="top-bar">
     <h1 class="logo">EKOS ADMIN</h1>
     <button type="button" class="cbtn" onclick="logout()">Exit Admin</button>
@@ -146,44 +145,151 @@
     [
       "ONIX",
       [
-        { "u": "https://urrutia.us", "gt": true, "ur": true },
-        { "u": "https://windctrl.md", "gt": true, "ur": true },
-        { "u": "https://nutra-it.co.kr", "gt": true, "ur": true },
-        { "u": "https://customiseta.com.br", "gt": true, "ur": true },
-        { "u": "https://portcityit.org", "gt": true, "ur": true },
-        { "u": "https://mozart.ro", "gt": true, "ur": true },
-        { "u": "https://mikifilm.sk", "gt": true, "ur": true },
-        { "u": "https://miniaturas.com.ar", "gt": true, "ur": true },
-        { "u": "https://mhibroker.com", "gt": true, "ur": true }
+        {
+          "u": "https://urrutia.us",
+          "gt": true,
+          "ur": true
+        },
+        {
+          "u": "https://windctrl.md",
+          "gt": true,
+          "ur": true
+        },
+        {
+          "u": "https://nutra-it.co.kr",
+          "gt": true,
+          "ur": true
+        },
+        {
+          "u": "https://customiseta.com.br",
+          "gt": true,
+          "ur": true
+        },
+        {
+          "u": "https://portcityit.org",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://mozart.ro",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://mikifilm.sk",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://miniaturas.com.ar",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://mhibroker.com",
+          "gt": false,
+          "ur": true
+        }
       ]
     ],
     [
       "TungTung",
       [
-        { "u": "https://b-cdn.net", "gt": true, "ur": true },
-        { "u": "https://amazonaws.com", "gt": true, "ur": true },
-        { "u": "https://magmaproject.net", "gt": true, "ur": true }
+        {
+          "u": "https://b-cdn.net",
+          "gt": true,
+          "ur": true
+        },
+        {
+          "u": "https://amazonaws.com",
+          "gt": true,
+          "ur": true
+        },
+        {
+          "u": "https://magmaproject.net",
+          "gt": false,
+          "ur": true
+        }
       ]
     ],
     [
       "GAMES",
       [
-        { "u": "https://msn.com", "gt": true, "ur": true },
-        { "u": "https://github.io", "gt": true, "ur": true }
+        {
+          "u": "https://msn.com",
+          "gt": true,
+          "ur": true
+        }
       ]
     ],
     [
       "PROXY",
       [
-        { "u": "https://skysthelimit.dev", "gt": true, "ur": true },
-        { "u": "https://magmaproject.net", "gt": true, "ur": true },
-        { "u": "https://amazonaws.com", "gt": true, "ur": true },
-        { "u": "https://pages.dev", "gt": true, "ur": true },
-        { "u": "https://windows.net", "gt": true, "ur": true },
-        { "u": "https://amazonaws.com", "gt": true, "ur": true },
-        { "u": "https://amazonaws.com", "gt": true, "ur": true },
-        { "u": "https://magmaproject.net", "gt": true, "ur": true },
-        { "u": "https://magmaproject.net", "gt": true, "ur": true }
+        {
+          "u": "https://strattera.cyou",
+          "gt": true,
+          "ur": true
+        },
+        {
+          "u": "https://apweb.quest",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://azithromycinc.quest",
+          "gt": true,
+          "ur": true
+        },
+        {
+          "u": "https://plastikovie-okna.lol",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://mjcsupply.com",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://craterlake.world",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://maps-mali.com",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://luxuryandlifestyles.com",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://esuhornetbaseballcamps.com",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://8esq3e.cfd/",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://ventolin.cfd/",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://sevinc.click/",
+          "gt": false,
+          "ur": true
+        },
+        {
+          "u": "https://sildalistsildenafil.quest/",
+          "gt": false,
+          "ur": true
+        }
       ]
     ]
   ],
@@ -424,6 +530,7 @@ function cp(text, b, defaultLabel="Copy"){
   else{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();ok()}
 }
 </script>
-</body>
-</html>
 
+
+
+</body></html>
