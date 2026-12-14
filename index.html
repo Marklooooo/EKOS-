@@ -1,113 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" data-darkreader-mode="dynamic" data-darkreader-scheme="dark"><head><style class="darkreader darkreader--fallback" media="screen"></style><style class="darkreader darkreader--text" media="screen"></style><style class="darkreader darkreader--invert" media="screen"></style><style class="darkreader darkreader--inline" media="screen">[data-darkreader-inline-bgcolor] {
-  background-color: var(--darkreader-inline-bgcolor) !important;
-}
-[data-darkreader-inline-bgimage] {
-  background-image: var(--darkreader-inline-bgimage) !important;
-}
-[data-darkreader-inline-border] {
-  border-color: var(--darkreader-inline-border) !important;
-}
-[data-darkreader-inline-border-bottom] {
-  border-bottom-color: var(--darkreader-inline-border-bottom) !important;
-}
-[data-darkreader-inline-border-left] {
-  border-left-color: var(--darkreader-inline-border-left) !important;
-}
-[data-darkreader-inline-border-right] {
-  border-right-color: var(--darkreader-inline-border-right) !important;
-}
-[data-darkreader-inline-border-top] {
-  border-top-color: var(--darkreader-inline-border-top) !important;
-}
-[data-darkreader-inline-boxshadow] {
-  box-shadow: var(--darkreader-inline-boxshadow) !important;
-}
-[data-darkreader-inline-color] {
-  color: var(--darkreader-inline-color) !important;
-}
-[data-darkreader-inline-fill] {
-  fill: var(--darkreader-inline-fill) !important;
-}
-[data-darkreader-inline-stroke] {
-  stroke: var(--darkreader-inline-stroke) !important;
-}
-[data-darkreader-inline-outline] {
-  outline-color: var(--darkreader-inline-outline) !important;
-}
-[data-darkreader-inline-stopcolor] {
-  stop-color: var(--darkreader-inline-stopcolor) !important;
-}
-[data-darkreader-inline-bg] {
-  background: var(--darkreader-inline-bg) !important;
-}
-[data-darkreader-inline-invert] {
-    filter: invert(100%) hue-rotate(180deg);
-}</style><style class="darkreader darkreader--variables" media="screen">:root {
-   --darkreader-neutral-background: #181a1b;
-   --darkreader-neutral-text: #e8e6e3;
-   --darkreader-selection-background: #004daa;
-   --darkreader-selection-text: #e8e6e3;
-}</style><style class="darkreader darkreader--root-vars" media="screen"></style><style class="darkreader darkreader--user-agent" media="screen">@layer {
-html {
-    background-color: #181a1b !important;
-}
-html {
-    color-scheme: dark !important;
-}
-iframe {
-    color-scheme: initial;
-}
-html, body {
-    background-color: #181a1b;
-}
-html, body {
-    border-color: #736b5e;
-    color: #e8e6e3;
-}
-a {
-    color: #3391ff;
-}
-table {
-    border-color: #545b5e;
-}
-mark {
-    color: #e8e6e3;
-}
-::placeholder {
-    color: #b2aba1;
-}
-input:-webkit-autofill,
-textarea:-webkit-autofill,
-select:-webkit-autofill {
-    background-color: #404400 !important;
-    color: #e8e6e3 !important;
-}
-::-webkit-scrollbar {
-    background-color: #202324;
-    color: #aba499;
-}
-::-webkit-scrollbar-thumb {
-    background-color: #454a4d;
-}
-::-webkit-scrollbar-thumb:hover {
-    background-color: #575e62;
-}
-::-webkit-scrollbar-thumb:active {
-    background-color: #484e51;
-}
-::-webkit-scrollbar-corner {
-    background-color: #181a1b;
-}
-::selection {
-    background-color: #004daa !important;
-    color: #e8e6e3 !important;
-}
-::-moz-selection {
-    background-color: #004daa !important;
-    color: #e8e6e3 !important;
-}
-}</style>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EKOS</title>
@@ -163,7 +56,7 @@ select:-webkit-autofill {
     .row:last-child{border-bottom:none}
     .row > a{color:#004494;text-decoration:none;font-weight:600;word-break:break-all}
     .row > a:hover{text-decoration:underline}
-    .row-actions{display:flex;gap:6px;flex-shrink:0}
+    .row-actions{display:flex;gap:6px;flex-shrink:0;align-items:center}
     .empty-msg{color:#6b5b26;font-style:italic;font-size:.95rem;padding:4px 0}
     .cbtn{background:#ffd60a;color:#111;border:1px solid #cca800;padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
     .cbtn:hover{background:#ffe03d}
@@ -173,30 +66,33 @@ select:-webkit-autofill {
     .admin-cat-head{display:flex;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #e6d58a}
     .admin-input{flex:1;min-width:0;width:100%;padding:8px 10px;border:1px solid #cbb660;background:#fffbe6;color:#1a0802;border-radius:6px;font-size:.95rem;font-family:inherit}
     .admin-textarea{width:100%;padding:8px 10px;border:1px solid #cbb660;background:#fffbe6;color:#1a0802;border-radius:6px;font-size:.9rem;font-family:inherit;resize:vertical;min-height:68px}
-    .del-btn{background:#d90429;color:#fff8d6;border:none;padding:8px 12px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+    .del-btn{background:#d90429;color:#fff8d6;border:none;padding:6px 10px;border-radius:6px;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
     .add-btn{background:#2b9348;color:#fff8d6;border:none;padding:8px 14px;border-radius:6px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+    .tier-btn{border:1px solid #cbb660;background:#e8dfc0;color:#7a6f4b;padding:5px 8px;border-radius:5px;font-size:.75rem;font-weight:800;cursor:pointer;white-space:nowrap;transition:all .15s}
+    .tier-btn.on-gt{background:#ffd60a;color:#111;border-color:#cca800}
+    .tier-btn.on-ur{background:#2b9348;color:#fff8d6;border-color:#1e6b34}
     .add-row{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed #cbb660}
     .add-row-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
     .hint-text{font-size:.78rem;color:#6b5b26}
     .publish-box{background:rgba(66,14,4,0.95);color:#fff8d6;padding:18px;border-radius:10px;margin-bottom:20px;box-shadow:0 6px 14px rgba(0,0,0,.45);border:1.5px solid #8a2812}
     .publish-box p{margin:0 0 12px;font-size:.9rem;color:#f5e5a6;line-height:1.4}
-    .pub-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .pub-actions{display:flex;gap:8px;flex-wrap:wrap}
     #back-admin-bar{display:none;background:#ffd60a;color:#111;padding:10px 16px;border-radius:8px;margin-bottom:16px;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem}
-  </style><style class="darkreader darkreader--sync" media="screen"></style>
-<meta name="darkreader" content="9ea5bae2822648b3b8b15a831628120f"><style class="darkreader darkreader--override" media="screen"></style></head>
+  </style>
+</head>
 <body>
-<div id="lock" style="">
+<div id="lock">
   <h2>EKOS</h2><p>Enter password to access</p>
   <form onsubmit="auth(event)">
-    <input type="password" id="pw" placeholder="Password" required="" autofocus="">
+    <input type="password" id="pw" placeholder="Password" required autofocus>
     <button type="submit" id="ubtn">Enter</button>
   </form>
   <div id="err">Incorrect password.</div>
 </div>
 
-<div id="app" style="display: none;">
-  <div id="back-admin-bar" style="display: none;">
-    <span>Previewing site changes</span>
+<div id="app">
+  <div id="back-admin-bar">
+    <span id="preview-label">Previewing site changes</span>
     <button type="button" class="obtn" onclick="returnToAdmin()">Back to Admin</button>
   </div>
   <div class="top-bar">
@@ -218,17 +114,18 @@ select:-webkit-autofill {
   </div>
 </div>
 
-<div id="admin" style="display: none;">
+<div id="admin">
   <div class="top-bar">
     <h1 class="logo">EKOS ADMIN</h1>
     <button type="button" class="cbtn" onclick="logout()">Exit Admin</button>
   </div>
   <div class="wrap">
     <div class="publish-box">
-      <p><strong>How to save changes to GitHub:</strong><br>1. Add or remove sites below.<br>2. Click <b>Copy Updated HTML</b>.<br>3. Paste and commit it into your GitHub <code>index.html</code> file.</p>
+      <p><strong>How to save changes to GitHub:</strong><br>1. Add/remove sites and toggle <b>Gt</b> / <b>Ur</b> visibility below.<br>2. Click <b>Copy Updated HTML</b>.<br>3. Paste and commit it into your GitHub <code>index.html</code> file.</p>
       <div class="pub-actions">
         <button type="button" class="bbtn gold" onclick="exportHTML(this)">Copy Updated HTML for GitHub</button>
-        <button type="button" class="bbtn" onclick="previewSite()">Preview Changes</button>
+        <button type="button" class="bbtn" onclick="previewSite('gt')">Preview as Gt</button>
+        <button type="button" class="bbtn" onclick="previewSite('ur')">Preview as Ur</button>
       </div>
     </div>
     <div class="tabs">
@@ -242,50 +139,51 @@ select:-webkit-autofill {
     <div id="admin-list"></div>
   </div>
 </div>
+
 <script id="site-data" type="application/json">
 {
   "jv": [
     [
       "ONIX",
       [
-        "https://urrutia.us",
-        "https://windctrl.md",
-        "https://nutra-it.co.kr",
-        "https://customiseta.com.br",
-        "https://portcityit.org",
-        "https://mozart.ro",
-        "https://mikifilm.sk",
-        "https://miniaturas.com.ar",
-        "https://mhibroker.com"
+        { "u": "https://urrutia.us", "gt": true, "ur": true },
+        { "u": "https://windctrl.md", "gt": true, "ur": true },
+        { "u": "https://nutra-it.co.kr", "gt": true, "ur": true },
+        { "u": "https://customiseta.com.br", "gt": true, "ur": true },
+        { "u": "https://portcityit.org", "gt": true, "ur": true },
+        { "u": "https://mozart.ro", "gt": true, "ur": true },
+        { "u": "https://mikifilm.sk", "gt": true, "ur": true },
+        { "u": "https://miniaturas.com.ar", "gt": true, "ur": true },
+        { "u": "https://mhibroker.com", "gt": true, "ur": true }
       ]
     ],
     [
       "TungTung",
       [
-        "https://b-cdn.net",
-        "https://amazonaws.com",
-        "https://magmaproject.net"
+        { "u": "https://b-cdn.net", "gt": true, "ur": true },
+        { "u": "https://amazonaws.com", "gt": true, "ur": true },
+        { "u": "https://magmaproject.net", "gt": true, "ur": true }
       ]
     ],
     [
       "GAMES",
       [
-        "https://msn.com",
-        "https://arandomdev12.github.io"
+        { "u": "https://msn.com", "gt": true, "ur": true },
+        { "u": "https://github.io", "gt": true, "ur": true }
       ]
     ],
     [
       "PROXY",
       [
-        "https://selenite.skysthelimit.dev",
-        "https://dogeub.magmaproject.net",
-        "https://s3.dualstack.us-east-1.amazonaws.com",
-        "https://classlink-3qs.pages.dev",
-        "https://civics60433.z13.web.core.windows.net",
-        "https://aibabyy.s3.amazonaws.com",
-        "https://quillstudy.s3.amazonaws.com",
-        "https://interstellar.magmaproject.net",
-        "https://aurora.magmaproject.net"
+        { "u": "https://skysthelimit.dev", "gt": true, "ur": true },
+        { "u": "https://magmaproject.net", "gt": true, "ur": true },
+        { "u": "https://amazonaws.com", "gt": true, "ur": true },
+        { "u": "https://pages.dev", "gt": true, "ur": true },
+        { "u": "https://windows.net", "gt": true, "ur": true },
+        { "u": "https://amazonaws.com", "gt": true, "ur": true },
+        { "u": "https://amazonaws.com", "gt": true, "ur": true },
+        { "u": "https://magmaproject.net", "gt": true, "ur": true },
+        { "u": "https://magmaproject.net", "gt": true, "ur": true }
       ]
     ]
   ],
@@ -294,7 +192,15 @@ select:-webkit-autofill {
 </script>
 <script>
 let SITE_DATA = JSON.parse(document.getElementById("site-data").textContent);
+
+["jv", "etc"].forEach(tab => {
+  SITE_DATA[tab].forEach(cat => {
+    cat[1] = cat[1].map(item => typeof item === "string" ? { u: item, gt: true, ur: true } : item);
+  });
+});
+
 let currentAdminTab = "jv";
+let currentUserRole = "ur";
 const list = document.getElementById("list");
 
 function escapeAttr(str){
@@ -302,28 +208,36 @@ function escapeAttr(str){
 }
 
 function renderList(data){
-  list.innerHTML="";
-  data.forEach(([name,urls])=>{
-    const d=document.createElement("div");d.className="grp";
-    const content = urls.length > 0
-      ? `<div class="bulk-bar"><button type="button" class="bbtn gold copy-all">Copy All (${urls.length})</button><button type="button" class="bbtn open-all">Open All</button></div>` +
-        urls.map(u=>`
-          <div class="row">
-            <a href="${escapeAttr(u)}" target="_blank" rel="noopener">${escapeAttr(u)}</a>
-            <div class="row-actions">
-              <a href="${escapeAttr(u)}" target="_blank" rel="noopener" class="obtn">Open</a>
-              <button type="button" class="cbtn">Copy</button>
-            </div>
-          </div>`).join("")
-      : `<div class="empty-msg">No active links available here yet.</div>`;
-    d.innerHTML=`<button type="button" class="sbtn"><span>${escapeAttr(name)}</span><span class="arr">▼</span></button><div class="box">${content}</div>`;
-    d.querySelector(".sbtn").onclick=function(){this.classList.toggle("on");this.nextElementSibling.classList.toggle("on")};
-    if(urls.length > 0){
-      const copyAllBtn = d.querySelector(".copy-all");
-      copyAllBtn.onclick = () => cp(urls.join("\n"), copyAllBtn, `Copy All (${urls.length})`);
-      d.querySelector(".open-all").onclick = () => { urls.forEach(u => window.open(u, "_blank", "noopener")); };
-      d.querySelectorAll(".cbtn").forEach((b,i)=>b.onclick=()=>cp(urls[i], b, "Copy"));
-    }
+  list.innerHTML = "";
+  const visibleCats = data.map(([name, items]) => {
+    const filtered = items.filter(item => currentUserRole === "ur" ? item.ur : item.gt);
+    return [name, filtered];
+  }).filter(([_, items]) => items.length > 0);
+
+  if (visibleCats.length === 0) {
+    list.innerHTML = `<div class="box on" style="border-radius:10px;border-top:1.5px solid #8a2812"><div class="empty-msg">No active links available here yet.</div></div>`;
+    return;
+  }
+
+  visibleCats.forEach(([name, items]) => {
+    const urls = items.map(i => i.u);
+    const d = document.createElement("div");
+    d.className = "grp";
+    const content = `<div class="bulk-bar"><button type="button" class="bbtn gold copy-all">Copy All (${urls.length})</button><button type="button" class="bbtn open-all">Open All</button></div>` +
+      urls.map(u => `
+        <div class="row">
+          <a href="${escapeAttr(u)}" target="_blank" rel="noopener">${escapeAttr(u)}</a>
+          <div class="row-actions">
+            <a href="${escapeAttr(u)}" target="_blank" rel="noopener" class="obtn">Open</a>
+            <button type="button" class="cbtn">Copy</button>
+          </div>
+        </div>`).join("");
+    d.innerHTML = `<button type="button" class="sbtn"><span>${escapeAttr(name)}</span><span class="arr">▼</span></button><div class="box">${content}</div>`;
+    d.querySelector(".sbtn").onclick = function(){ this.classList.toggle("on"); this.nextElementSibling.classList.toggle("on"); };
+    const copyAllBtn = d.querySelector(".copy-all");
+    copyAllBtn.onclick = () => cp(urls.join("\n"), copyAllBtn, `Copy All (${urls.length})`);
+    d.querySelector(".open-all").onclick = () => { urls.forEach(u => window.open(u, "_blank", "noopener")); };
+    d.querySelectorAll(".cbtn").forEach((b, i) => b.onclick = () => cp(urls[i], b, "Copy"));
     list.appendChild(d);
   });
 }
@@ -344,15 +258,17 @@ function switchAdminTab(tab){
 function renderAdmin(){
   const container = document.getElementById("admin-list");
   container.innerHTML = "";
-  SITE_DATA[currentAdminTab].forEach(([name, urls], catIdx) => {
+  SITE_DATA[currentAdminTab].forEach(([name, items], catIdx) => {
     const card = document.createElement("div");
     card.className = "admin-card";
-    const linksHTML = urls.length > 0
-      ? urls.map((u, urlIdx) => `
+    const linksHTML = items.length > 0
+      ? items.map((item, urlIdx) => `
           <div class="row">
-            <a href="${escapeAttr(u)}" target="_blank" rel="noopener">${escapeAttr(u)}</a>
+            <a href="${escapeAttr(item.u)}" target="_blank" rel="noopener">${escapeAttr(item.u)}</a>
             <div class="row-actions">
-              <a href="${escapeAttr(u)}" target="_blank" rel="noopener" class="obtn">Open</a>
+              <button type="button" class="tier-btn ${item.gt ? 'on-gt' : ''}" title="Toggle Gt access" onclick="toggleTier(${catIdx}, ${urlIdx}, 'gt')">Gt</button>
+              <button type="button" class="tier-btn ${item.ur ? 'on-ur' : ''}" title="Toggle Ur access" onclick="toggleTier(${catIdx}, ${urlIdx}, 'ur')">Ur</button>
+              <a href="${escapeAttr(item.u)}" target="_blank" rel="noopener" class="obtn">Open</a>
               <button type="button" class="del-btn" onclick="removeSite(${catIdx}, ${urlIdx})">Remove</button>
             </div>
           </div>`).join("")
@@ -366,12 +282,17 @@ function renderAdmin(){
       <div class="add-row">
         <textarea id="add-url-${catIdx}" class="admin-textarea" placeholder="Paste 1 or multiple links (one per line)&#10;https://example1.com&#10;https://example2.com"></textarea>
         <div class="add-row-footer">
-          <span class="hint-text">Tip: Paste multiple lines at once</span>
+          <span class="hint-text">New links default to both Gt & Ur</span>
           <button type="button" class="add-btn" onclick="addSites(${catIdx})">+ Add Link(s)</button>
         </div>
       </div>`;
     container.appendChild(card);
   });
+}
+
+function toggleTier(catIdx, urlIdx, tier){
+  SITE_DATA[currentAdminTab][catIdx][1][urlIdx][tier] = !SITE_DATA[currentAdminTab][catIdx][1][urlIdx][tier];
+  renderAdmin();
 }
 
 function addCategory(){
@@ -396,14 +317,14 @@ function deleteCategory(catIdx){
 
 function addSites(catIdx){
   const inp = document.getElementById(`add-url-${catIdx}`);
-  const lines = inp.value.split(/[\n\r,\s]+/).map(s => s.trim()).filter(Boolean);
+  const lines = inp.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   if(lines.length === 0) return;
 
   const existing = SITE_DATA[currentAdminTab][catIdx][1];
   lines.forEach(raw => {
     let url = /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
-    if(!existing.some(existingUrl => existingUrl.toLowerCase() === url.toLowerCase())){
-      existing.push(url);
+    if(!existing.some(item => item.u.toLowerCase() === url.toLowerCase())){
+      existing.push({ u: url, gt: true, ur: true });
     }
   });
   renderAdmin();
@@ -413,11 +334,12 @@ function removeSite(catIdx, urlIdx){
   SITE_DATA[currentAdminTab][catIdx][1].splice(urlIdx, 1);
   renderAdmin();
 }
-
-function previewSite(){
+function previewSite(role){
+  currentUserRole = role;
   document.getElementById("admin").style.display = "none";
   document.getElementById("app").style.display = "block";
   document.getElementById("back-admin-bar").style.display = "flex";
+  document.getElementById("preview-label").textContent = `Previewing as ${role === "gt" ? "Gt (Limited)" : "Ur (Full)"}`;
   switchTab("jv");
 }
 
@@ -429,6 +351,9 @@ function returnToAdmin(){
 
 function exportHTML(btn){
   const clone = document.documentElement.cloneNode(true);
+  clone.removeAttribute("data-darkreader-mode");
+  clone.removeAttribute("data-darkreader-scheme");
+  clone.querySelectorAll(".darkreader, meta[name='darkreader']").forEach(el => el.remove());
   clone.querySelector("#lock").style.display = "";
   clone.querySelector("#app").style.display = "none";
   clone.querySelector("#admin").style.display = "none";
@@ -450,8 +375,9 @@ function openApp(mode){
     sessionStorage.setItem("ek_ok","admin");
     switchAdminTab("jv");
   } else {
+    currentUserRole = mode;
     document.getElementById("app").style.display="block";
-    sessionStorage.setItem("ek_ok","1");
+    sessionStorage.setItem("ek_ok", mode);
     switchTab("jv");
   }
 }
@@ -478,8 +404,9 @@ function locked(){
 function auth(e){
   e.preventDefault();if(locked())return;
   const val = pw.value.trim();
-  if(val==="Markleooo")return openApp("user");
-  if(val==="MARKLEO")return openApp("admin");
+  if(val==="Gt")return openApp("gt");
+  if(val==="Ur")return openApp("ur");
+  if(val==="AdN")return openApp("admin");
   const a=(+localStorage.getItem("ek_a")||0)+1;
   localStorage.setItem("ek_a",a);pw.value="";
   if(a>=3){const u=Date.now()+3600000;localStorage.setItem("ek_l",u);wait(u)}
@@ -488,7 +415,7 @@ function auth(e){
 
 const savedSession = sessionStorage.getItem("ek_ok");
 if(savedSession==="admin")openApp("admin");
-else if(savedSession==="1")openApp("user");
+else if(savedSession==="gt" || savedSession==="ur")openApp(savedSession);
 else locked();
 
 function cp(text, b, defaultLabel="Copy"){
@@ -497,11 +424,6 @@ function cp(text, b, defaultLabel="Copy"){
   else{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();ok()}
 }
 </script>
+</body>
+</html>
 
-
-
-
-
-
-
-</body></html>
